@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { submitFeedback } from '../services/feedbackService'
 
-export default function FeedbackForm() {
+export default function FeedbackForm({ onSubmitSuccess }) {
   const [message, setMessage] = useState('')
   const [status, setStatus] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -17,6 +17,7 @@ export default function FeedbackForm() {
       await submitFeedback({ content: message })
       setStatus('Gửi góp ý thành công.')
       setMessage('')
+      onSubmitSuccess?.()
     } catch (error) {
       setStatus(error.message || 'Gửi góp ý thất bại. Vui lòng thử lại.')
     } finally {
