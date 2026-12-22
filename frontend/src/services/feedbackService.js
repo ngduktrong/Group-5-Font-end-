@@ -1,5 +1,62 @@
 const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL ?? import.meta.env.VITE_API_URL ?? ''
+  (import.meta.env?.VITE_API_BASE_URL ?? import.meta.env?.VITE_API_URL ?? '').replace(/\/+$/, '')
+
+async function getJson(path, signal, fallbackMessage) {
+  const response = await fetch(`${API_BASE_URL}${path}`, { signal })
+  if (!response.ok) {
+    let message = fallbackMessage
+    try {
+      const payload = await response.json()
+      if (typeof payload.detail === 'string') message = payload.detail
+    } catch {
+      // Keep the user-facing fallback for non-JSON error responses.
+    }
+    throw new Error(message)
+  }
+
+  return response.json()
+}
+
+export async function listTopics({ signal } = {}) {
+  const topics = await getJson(
+    '/api/v1/topics',
+    signal,
+    'Không thể tải danh sách chủ đề. Vui lòng thử lại.',
+  )
+
+  if (!Array.isArray(topics) || topics.some((topic) => typeof topic?.name !== 'string')) {
+    throw new Error('Dữ liệu chủ đề từ máy chủ không hợp lệ.')
+  }
+
+  return topics
+}
+
+export async function listFeedbacks(topic = '', { signal } = {}) {
+  const path = topic
+    ? `/api/v1/feedbacks/by-topic?${new URLSearchParams({ topic })}`
+    : '/api/v1/feedbacks'
+  const payload = await getJson(
+    path,
+    signal,
+    'Không thể tải danh sách góp ý. Vui lòng thử lại.',
+  )
+
+  if (!topic && Array.isArray(payload)) {
+    return { items: payload, count: payload.length }
+  }
+
+  if (
+    topic &&
+    payload &&
+    Array.isArray(payload.items) &&
+    Number.isInteger(payload.count) &&
+    payload.count >= 0
+  ) {
+    return { items: payload.items, count: payload.count }
+  }
+
+  throw new Error('Dữ liệu danh sách góp ý từ máy chủ không hợp lệ.')
+}
 
 export async function submitFeedback(feedback) {
   const content = typeof feedback?.content === 'string' ? feedback.content.trim() : ''

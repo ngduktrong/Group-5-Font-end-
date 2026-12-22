@@ -6,7 +6,14 @@ Frontend React/Vite này chạy riêng và gọi backend qua HTTP API. Backend p
 
 - Node.js 20.19+ hoặc 22.12+ (theo yêu cầu Vite 7)
 - npm
-- Backend API đang chạy, có endpoint `POST /api/v1/feedbacks`
+- Backend API đang chạy, có các endpoint:
+  - `POST /api/v1/feedbacks` để gửi góp ý
+  - `GET /api/v1/topics` để tải lựa chọn chủ đề
+  - `GET /api/v1/feedbacks` để xem tất cả góp ý
+  - `GET /api/v1/feedbacks/by-topic?topic=<topic>` để lọc góp ý
+
+Endpoint lọc trả về `{ "items": [...], "count": 0 }`. Frontend dùng `count` này
+để hiển thị số lượng; với danh sách tất cả, số lượng được tính từ mảng trả về.
 
 ## Chạy trên máy thành viên
 
