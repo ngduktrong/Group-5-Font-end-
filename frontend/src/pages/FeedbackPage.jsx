@@ -68,11 +68,27 @@ export default function FeedbackPage() {
 
   return (
     <main className="feedback-page">
-      <h1>Gửi phản hồi</h1>
-      <FeedbackForm onSubmitSuccess={refreshFeedbacks} />
+      <header className="feedback-hero">
+        <p className="feedback-eyebrow">HỘP GÓP Ý THỰC TẬP</p>
+        <h1>Chia sẻ để cùng tốt hơn</h1>
+        <p className="feedback-intro">Gửi phản hồi của bạn và xem những ý kiến được chia sẻ cùng cộng đồng thực tập sinh.</p>
+      </header>
+      <section className="feedback-compose" aria-labelledby="feedback-compose-title">
+        <h2 id="feedback-compose-title">Gửi góp ý mới</h2>
+        <FeedbackForm onSubmitSuccess={refreshFeedbacks} />
+      </section>
 
       <section className="feedback-list" aria-labelledby="feedback-list-title">
-        <h2 id="feedback-list-title">Danh sách góp ý</h2>
+        <div className="feedback-list-heading">
+          <div>
+            <p className="feedback-eyebrow">CỘNG ĐỒNG</p>
+            <h2 id="feedback-list-title">Danh sách góp ý</h2>
+            <p className="feedback-list-description">Các chia sẻ gần đây từ thực tập sinh.</p>
+          </div>
+          {!isLoadingFeedbacks && !feedbacksError && (
+            <span className="feedback-count" aria-live="polite">{feedbackCount} góp ý</span>
+          )}
+        </div>
         <div className="feedback-filter">
           <label htmlFor="topic-filter">Lọc theo chủ đề</label>
           <select
@@ -91,23 +107,26 @@ export default function FeedbackPage() {
         {isLoadingTopics && <p role="status">Đang tải chủ đề...</p>}
         {topicsError && <p className="feedback-error" role="alert">{topicsError}</p>}
 
-        <p className="feedback-count" aria-live="polite">
-          Số lượng: {feedbackCount}
-        </p>
-        {isLoadingFeedbacks && <p role="status">Đang tải góp ý...</p>}
+        {isLoadingFeedbacks && <p className="feedback-state" role="status">Đang tải góp ý...</p>}
         {feedbacksError && <p className="feedback-error" role="alert">{feedbacksError}</p>}
         {!isLoadingFeedbacks && !feedbacksError && feedbacks.length === 0 && (
-          <p>Chưa có góp ý nào cho lựa chọn này.</p>
+            <p className="feedback-empty" role="status">
+            {selectedTopic
+              ? `Chưa có góp ý nào thuộc chủ đề “${selectedTopic}”.`
+              : 'Chưa có góp ý nào. Hãy là người đầu tiên gửi góp ý.'}
+          </p>
         )}
         {!isLoadingFeedbacks && !feedbacksError && feedbacks.length > 0 && (
           <ul className="feedback-list-items">
             {feedbacks.map((feedback) => (
               <li key={feedback.id} className="feedback-card">
-                <p>{feedback.content}</p>
+                <p className="feedback-content">{feedback.content}</p>
                 <div className="feedback-meta">
-                  <span>{feedback.topic || 'Chưa có chủ đề'}</span>
+                  <span className="feedback-topic">{feedback.topic || 'Chưa có chủ đề'}</span>
                   <time dateTime={feedback.created_at}>
-                    {new Date(feedback.created_at).toLocaleString('vi-VN')}
+                    {Number.isNaN(new Date(feedback.created_at).getTime())
+                      ? 'Thời gian không xác định'
+                      : new Date(feedback.created_at).toLocaleString('vi-VN')}
                   </time>
                 </div>
               </li>
