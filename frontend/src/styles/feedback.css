@@ -75,6 +75,30 @@ body { margin: 0; min-width: 320px; background: #f5f8fc; }
 }
 .feedback-form button:hover { background: #086970; transform: translateY(-1px); }
 .feedback-form button:disabled { opacity: .65; cursor: wait; transform: none; }
+.feedback-toast {
+  position: fixed;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: 1000;
+  margin: 0;
+  min-width: 250px;
+  box-shadow: 0 10px 30px #14532d26;
+  animation: feedback-toast-in .2s ease-out;
+}
+
+.feedback-form .feedback-success {
+  border-radius: .65rem;
+  padding: .8rem 1rem;
+  color: #18794e;
+  background: #dcfce7;
+  border: 1px solid #bbf7d0;
+  font-weight: 700;
+}
+
+@keyframes feedback-toast-in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
 .feedback-list { margin-top: 1.5rem; }
 .feedback-list-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
