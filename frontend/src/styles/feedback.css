@@ -137,6 +137,9 @@ button { -webkit-tap-highlight-color: transparent; }
 .feedback-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; margin-top: .9rem; color: #858fa0; font-size: .75rem; }
 .feedback-topic { padding: .32rem .65rem; border: 1px solid #e1eeeb; border-radius: 99px; color: #397b74; background: #f1f8f6; font-size: .71rem; font-weight: 700; }
 .feedback-meta time { font-variant-numeric: tabular-nums; }
+.load-more { display: block; min-height: 44px; margin: 1.1rem auto 0; border: 1px solid #cfe3e0; border-radius: 11px; padding: .65rem 1.2rem; color: var(--teal-dark); background: #fff; font-weight: 700; cursor: pointer; }
+.load-more:hover { background: #f1f8f6; }
+.load-more:focus-visible { outline: 3px solid #32877d66; outline-offset: 2px; }
 .empty-panel, .state-panel, .error-panel { margin: 1rem 0 0; padding: 1.2rem; border-radius: 13px; color: #687488; background: #f7f8fb; font-size: .86rem; line-height: 1.6; text-align: center; }
 .error-panel { color: #9b4644; background: #fff4f2; }
 
