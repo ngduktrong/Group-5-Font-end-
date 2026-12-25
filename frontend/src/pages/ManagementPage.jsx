@@ -1,17 +1,58 @@
 import { useEffect, useState } from 'react'
 import FeedbackList from '../components/FeedbackList'
-import { listFeedbacks } from '../services/feedbackService'
+import { listFeedbacks, listTopics } from '../services/feedbackService'
+
+const PAGE_SIZE = 20
+
+function readTopic() {
+  return new URLSearchParams(window.location.search).get('topic') || ''
+}
 
 export default function ManagementPage() {
+  const [topics, setTopics] = useState([])
+  const [topicsError, setTopicsError] = useState('')
+  const [selectedTopic, setSelectedTopic] = useState(readTopic)
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
   const [feedbacks, setFeedbacks] = useState([])
+  const [feedbackCount, setFeedbackCount] = useState(0)
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState('')
+
+  function changeTopic(topic) {
+    const url = new URL(window.location.href)
+    if (topic) url.searchParams.set('topic', topic)
+    else url.searchParams.delete('topic')
+    window.history.replaceState({}, '', url)
+    setSelectedTopic(topic)
+    setVisibleCount(PAGE_SIZE)
+  }
 
   useEffect(() => {
     const controller = new AbortController()
 
-    listFeedbacks('', { signal: controller.signal })
-      .then((result) => setFeedbacks(result.items))
+    listTopics({ signal: controller.signal })
+      .then((items) => {
+        setTopics(items)
+        const topicInUrl = readTopic()
+        if (topicInUrl && !items.some((topic) => topic.name === topicInUrl)) changeTopic('')
+      })
+      .catch((loadError) => {
+        if (loadError.name !== 'AbortError') setTopicsError(loadError.message)
+      })
+
+    return () => controller.abort()
+  }, [])
+
+  useEffect(() => {
+    const controller = new AbortController()
+    setIsLoading(true)
+    setError('')
+
+    listFeedbacks(selectedTopic, { signal: controller.signal })
+      .then((result) => {
+        setFeedbacks(result.items)
+        setFeedbackCount(result.count)
+      })
       .catch((loadError) => {
         if (loadError.name !== 'AbortError') setError(loadError.message)
       })
@@ -20,7 +61,7 @@ export default function ManagementPage() {
       })
 
     return () => controller.abort()
-  }, [])
+  }, [selectedTopic])
 
   return (
     <div className="role-page management-page">
@@ -40,14 +81,33 @@ export default function ManagementPage() {
             <h2 id="management-feedback-title">Danh sách góp ý</h2>
             <p>Góp ý mới nhất được hiển thị trước.</p>
           </div>
-          {!isLoading && !error && <span className="total-pill">{feedbacks.length} góp ý</span>}
+          <label className="filter-control">
+            <span>Lọc theo chủ đề</span>
+            <select value={selectedTopic} onChange={(event) => changeTopic(event.target.value)}>
+              <option value="">Tất cả chủ đề</option>
+              {topics.map((topic) => (
+                <option key={topic.id} value={topic.name}>{topic.name}</option>
+              ))}
+            </select>
+          </label>
+        </div>
+        {topicsError && <p className="error-panel" role="alert">{topicsError}</p>}
+        <div className="list-summary" aria-live="polite">
+          {!isLoading && !error && feedbackCount > 0 && (
+            <strong>Đang hiện {Math.min(visibleCount, feedbackCount)}/{feedbackCount} góp ý</strong>
+          )}
         </div>
         <FeedbackList
-          items={feedbacks}
+          items={feedbacks.slice(0, visibleCount)}
           isLoading={isLoading}
           error={error}
-          emptyMessage="Chưa có góp ý nào. Danh sách sẽ tự cập nhật khi có chia sẻ mới."
+          emptyMessage={selectedTopic ? `Chưa có góp ý nào thuộc chủ đề “${selectedTopic}”.` : 'Chưa có góp ý nào.'}
         />
+        {!isLoading && !error && feedbacks.length > visibleCount && (
+          <button className="load-more" type="button" onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}>
+            Xem thêm góp ý
+          </button>
+        )}
       </section>
     </div>
   )

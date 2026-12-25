@@ -29,7 +29,7 @@ export default function App() {
   function navigateTo(role) {
     const url = new URL(window.location.href)
     url.pathname = role ? `/${role}` : '/'
-    url.searchParams.delete('role')
+    url.search = ''
     window.history.pushState({}, '', url)
     setActiveRole(role)
   }
@@ -39,13 +39,15 @@ export default function App() {
     management: <ManagementPage />,
     intern: <InternPage />,
   }[activeRole]
+  // Thực tập sinh không được dẫn sang trang danh sách.
+  const isInternRoute = activeRole === 'intern'
   const isOwnerRoute = activeRole === 'owner' && window.location.pathname.replace(/\/+$/, '') === '/owner'
 
   return (
     <div className="app-shell">
       <header className="topbar">
         <div className="topbar-inner">
-          <button className="brand" type="button" onClick={() => navigateTo('')} aria-label="Về trang chọn giao diện">
+          <button className="brand" type="button" onClick={() => navigateTo(isInternRoute ? 'intern' : '')} aria-label={isInternRoute ? 'Hộp góp ý' : 'Về trang chọn giao diện'}>
             <span className="brand-mark" aria-hidden="true">G</span>
             <span className="brand-copy">
               <strong>Hộp góp ý</strong>
@@ -54,7 +56,7 @@ export default function App() {
           </button>
           {isOwnerRoute ? (
             <span className="owner-route-label"><span className="owner-route-dot" /> OWNER WORKSPACE</span>
-          ) : (
+          ) : !isInternRoute && (
             <nav className="role-nav" aria-label="Chọn giao diện theo vai trò">
               {roles.map((role) => (
                 <button
