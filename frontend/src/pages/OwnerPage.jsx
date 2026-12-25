@@ -16,8 +16,22 @@ export default function OwnerPage() {
   const [lastUpdated, setLastUpdated] = useState(null)
 
   useEffect(() => {
+    const refreshIfVisible = () => {
+      if (document.visibilityState === 'visible') {
+        setRefreshKey((key) => key + 1)
+      }
+    }
+    const intervalId = window.setInterval(refreshIfVisible, 30_000)
+    document.addEventListener('visibilitychange', refreshIfVisible)
+
+    return () => {
+      window.clearInterval(intervalId)
+      document.removeEventListener('visibilitychange', refreshIfVisible)
+    }
+  }, [])
+
+  useEffect(() => {
     const controller = new AbortController()
-    setIsLoadingTopics(true)
     setTopicsError('')
 
     listTopics({ signal: controller.signal })
@@ -34,7 +48,6 @@ export default function OwnerPage() {
 
   useEffect(() => {
     const controller = new AbortController()
-    setIsLoadingFeedbacks(true)
     setFeedbacksError('')
 
     listFeedbacks(selectedTopic, { signal: controller.signal })
@@ -86,6 +99,7 @@ export default function OwnerPage() {
   }, [allFeedbacks])
 
   function selectTopic(topic) {
+    if (topic !== selectedTopic) setIsLoadingFeedbacks(true)
     setSelectedTopic(topic)
     document.getElementById('owner-feedback-title')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
@@ -103,14 +117,13 @@ export default function OwnerPage() {
           <span className="eyebrow">PRODUCT OWNER</span>
           <h1>Chất lượng góp ý, trong tầm mắt.</h1>
           <p>Theo dõi dữ liệu đang có và rà soát nội dung theo từng chủ đề.</p>
-          <span className="owner-updated">Cập nhật dữ liệu: {formatDate(lastUpdated)}</span>
+          <span className="owner-updated" aria-live="polite">
+            {lastUpdated
+              ? `Tự động làm mới mỗi 30 giây · Đồng bộ gần nhất: ${formatDate(lastUpdated)}`
+              : 'Dữ liệu sẽ tự làm mới mỗi 30 giây.'}
+          </span>
         </div>
-        <div className="owner-hero-actions">
-          <button className="refresh-button" type="button" onClick={() => setRefreshKey((key) => key + 1)} disabled={isLoadingFeedbacks || isLoadingTopics}>
-            <span aria-hidden="true">↻</span> Cập nhật
-          </button>
-          <div className="hero-stamp" aria-hidden="true"><span>PO</span><small>REVIEW</small></div>
-        </div>
+        <div className="hero-stamp" aria-hidden="true"><span>PO</span><small>REVIEW</small></div>
       </section>
 
       <section className="owner-metrics" aria-label="Tổng quan dữ liệu">
@@ -138,14 +151,6 @@ export default function OwnerPage() {
           <strong className="metric-value">{isLoadingFeedbacks && allFeedbacks.length === 0 ? '—' : unassignedCount}</strong>
           <span className="metric-hint">Cần rà soát hoặc bổ sung nhãn</span>
         </article>
-      </section>
-
-      <section className="quality-note" aria-labelledby="quality-title">
-        <span className="quality-note-icon" aria-hidden="true">i</span>
-        <div>
-          <h2 id="quality-title">Độ chính xác phân loại chưa có số liệu</h2>
-          <p>API hiện cung cấp danh sách góp ý và nguồn gắn chủ đề; chưa có kết quả đo trên bộ câu mẫu đã gắn nhãn.</p>
-        </div>
       </section>
 
       <section className="topic-overview content-panel" aria-labelledby="topic-overview-title">
@@ -197,7 +202,7 @@ export default function OwnerPage() {
             <h2 id="owner-feedback-title">{selectedTopic || 'Tất cả góp ý'}</h2>
             <p>{selectedTopic ? 'Kết quả được tải từ API theo chủ đề đã chọn.' : 'Danh sách đầy đủ, góp ý mới nhất được đưa lên trước.'}</p>
           </div>
-          <button className="clear-filter-button" type="button" onClick={() => setSelectedTopic('')} disabled={!selectedTopic}>
+          <button className="clear-filter-button" type="button" onClick={() => selectTopic('')} disabled={!selectedTopic}>
             Xem tất cả
           </button>
         </div>
