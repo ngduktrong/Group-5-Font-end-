@@ -11,7 +11,8 @@ const roles = [
 ]
 
 function readRole() {
-  const role = new URLSearchParams(window.location.search).get('role')
+  const path = window.location.pathname.replace(/\/+$/, '')
+  const role = path.slice(1)
   return roles.some((item) => item.id === role) ? role : ''
 }
 
@@ -26,8 +27,8 @@ export default function App() {
 
   function navigateTo(role) {
     const url = new URL(window.location.href)
-    if (role) url.searchParams.set('role', role)
-    else url.searchParams.delete('role')
+    url.pathname = role ? `/${role}` : '/'
+    url.searchParams.delete('role')
     window.history.pushState({}, '', url)
     setActiveRole(role)
   }
@@ -37,6 +38,7 @@ export default function App() {
     management: <ManagementPage />,
     intern: <InternPage />,
   }[activeRole]
+  const isOwnerRoute = activeRole === 'owner' && window.location.pathname.replace(/\/+$/, '') === '/owner'
 
   return (
     <div className="app-shell">
@@ -49,19 +51,23 @@ export default function App() {
               <small>Không gian thực tập</small>
             </span>
           </button>
-          <nav className="role-nav" aria-label="Chọn giao diện theo vai trò">
-            {roles.map((role) => (
-              <button
-                key={role.id}
-                className={`role-tab${activeRole === role.id ? ' is-active' : ''}`}
-                type="button"
-                aria-current={activeRole === role.id ? 'page' : undefined}
-                onClick={() => navigateTo(role.id)}
-              >
-                {role.label}
-              </button>
-            ))}
-          </nav>
+          {isOwnerRoute ? (
+            <span className="owner-route-label"><span className="owner-route-dot" /> OWNER WORKSPACE</span>
+          ) : (
+            <nav className="role-nav" aria-label="Chọn giao diện theo vai trò">
+              {roles.map((role) => (
+                <button
+                  key={role.id}
+                  className={`role-tab${activeRole === role.id ? ' is-active' : ''}`}
+                  type="button"
+                  aria-current={activeRole === role.id ? 'page' : undefined}
+                  onClick={() => navigateTo(role.id)}
+                >
+                  {role.label}
+                </button>
+              ))}
+            </nav>
+          )}
         </div>
       </header>
 

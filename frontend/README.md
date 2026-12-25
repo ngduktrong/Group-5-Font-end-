@@ -4,11 +4,11 @@ Frontend React/Vite này chạy riêng và gọi backend qua HTTP API. Backend p
 
 ## Giao diện theo vai trò
 
-- **Owner:** xem tổng quan dữ liệu hiện có, chọn chủ đề để tải góp ý tương ứng. Tỷ lệ chính xác chưa được hiển thị vì backend chưa cung cấp API đo trên bộ câu mẫu đã gắn nhãn.
+- **Owner:** xem tổng quan, số góp ý được tự động gắn chủ đề/chưa gắn chủ đề, phân bố theo chủ đề và mở danh sách góp ý đã lọc. Độ chính xác classifier chưa được hiển thị vì backend chưa cung cấp số đo trên bộ câu mẫu đã gắn nhãn.
 - **Ban quản lý:** xem toàn bộ góp ý cùng thời gian gửi và chủ đề.
 - **Thực tập sinh:** gửi góp ý ẩn danh qua form.
 
-Trang đầu cho phép chọn giao diện; có thể mở trực tiếp bằng `?role=owner`, `?role=management` hoặc `?role=intern`. Đây là lựa chọn giao diện mẫu, chưa phải cơ chế đăng nhập/phân quyền phía máy chủ.
+Mở trang Owner trực tiếp tại `http://localhost:5173/owner`. Các giao diện còn lại nằm tại `/management` và `/intern`; trang gốc `/` là bộ chọn. Đăng nhập và phân quyền phía máy chủ hiện chưa được cài đặt, nên các đường dẫn này chỉ chọn giao diện.
 
 ## Yêu cầu
 
