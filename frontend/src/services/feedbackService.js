@@ -1,3 +1,4 @@
+// Gửi Requst Post /api/v1/feedbacks
 const API_BASE_URL =
   (import.meta.env?.VITE_API_BASE_URL ?? import.meta.env?.VITE_API_URL ?? '').replace(/\/+$/, '')
 
@@ -58,13 +59,13 @@ export async function listFeedbacks(topic = '', { signal } = {}) {
   throw new Error('Dữ liệu danh sách góp ý từ máy chủ không hợp lệ.')
 }
 
-export async function submitFeedback(feedback) {
+async function submitFeedbackToPath(feedback, path) {
   const content = typeof feedback?.content === 'string' ? feedback.content.trim() : ''
   if (content.length < 10 || content.length > 1000) {
     throw new Error('Góp ý phải có từ 10 đến 1.000 ký tự.')
   }
 
-  const response = await fetch(`${API_BASE_URL}/api/v1/feedbacks`, {
+  const response = await fetch(`${API_BASE_URL}${path}`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -85,4 +86,12 @@ export async function submitFeedback(feedback) {
   }
 
   return response.json()
+}
+
+export function submitFeedback(feedback) {
+  return submitFeedbackToPath(feedback, '/api/v1/feedbacks')
+}
+
+export function submitInternFeedback(feedback) {
+  return submitFeedbackToPath(feedback, '/api/v1/feedbacks/intern')
 }

@@ -1,0 +1,140 @@
+@import './feedback.css';
+
+/* Trang */
+.intern-page {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+  color: #111;
+  background: #fff;
+  font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  line-height: 1.6;
+}
+
+/* Liên kết quay lại */
+.intern-page .intern-back-button {
+  margin-bottom: 1.5rem;
+  border: 0;
+  padding: 0;
+  color: #555;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.intern-page .intern-back-button:hover {
+  color: #111;
+  text-decoration: underline;
+}
+
+.intern-page .intern-back-button:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: 3px;
+}
+
+/* Tiêu đề */
+.intern-page .feedback-hero {
+  margin: 0 0 1.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.intern-page h1 {
+  margin: 0 0 .5rem;
+  color: #111;
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.intern-page .feedback-intro {
+  margin: 0;
+  color: #555;
+}
+
+/* Khung form */
+.intern-page .feedback-compose {
+  padding: 1.5rem 0 0;
+  border: 0;
+  border-top: 1px solid #ccc;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.intern-page .intern-note {
+  margin: 0 0 1.25rem;
+  padding: 0;
+  border: 0;
+  color: #333;
+}
+
+/* Thành phần form (không phụ thuộc tên class) */
+.intern-page label {
+  display: block;
+  margin-bottom: .4rem;
+  color: #111;
+  font-weight: 600;
+}
+
+.intern-page textarea {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 9rem;
+  border: 1px solid #888;
+  border-radius: 2px;
+  padding: .6rem .7rem;
+  color: #111;
+  background: #fff;
+  font: inherit;
+  resize: vertical;
+}
+
+.intern-page textarea:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: 1px;
+}
+
+.intern-page button[type='submit'] {
+  margin-top: 1rem;
+  border: 1px solid #111;
+  border-radius: 2px;
+  padding: .6rem 1.4rem;
+  color: #fff;
+  background: #111;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.intern-page button[type='submit']:hover {
+  background: #333;
+}
+
+.intern-page button[type='submit']:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: 2px;
+}
+
+.intern-page button[type='submit']:disabled {
+  border-color: #999;
+  color: #666;
+  background: #eee;
+  cursor: not-allowed;
+}
+
+/* Thông báo thành công và lỗi: phân biệt bằng chữ, không bằng màu */
+.intern-page [role='status'],
+.intern-page [role='alert'] {
+  margin: 1rem 0 0;
+  padding: .6rem .8rem;
+  border: 1px solid #111;
+  border-left-width: 4px;
+  color: #111;
+  background: #fff;
+}
+
+@media (max-width: 600px) {
+  .intern-page { padding: 1.25rem 1rem 2rem; }
+  .intern-page button[type='submit'] { width: 100%; }
+}

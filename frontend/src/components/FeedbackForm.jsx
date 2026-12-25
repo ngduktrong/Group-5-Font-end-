@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { submitFeedback } from '../services/feedbackService'
-
+// Ô nhập , đếm ký tự , nút gửi và trạng thái 
 export default function FeedbackForm({ onSubmitSuccess }) {
   const [message, setMessage] = useState('')
   const [status, setStatus] = useState('')
@@ -20,6 +20,19 @@ export default function FeedbackForm({ onSubmitSuccess }) {
   async function handleSubmit(event) {
     event.preventDefault()
     if (isSubmitting) return
+
+    if (trimmedLength < 10) {
+      setStatus('Góp ý cần có ít nhất 10 ký tự.')
+      setStatusType('error')
+      return
+    }
+
+    if (trimmedLength > 1000) {
+      setStatus('Góp ý không được vượt quá 1.000 ký tự.')
+      setStatusType('error')
+      return
+    }
+
     setIsSubmitting(true)
     setStatus('Đang gửi...')
     setStatusType('')
