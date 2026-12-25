@@ -1,15 +1,16 @@
 import FeedbackForm from '../components/FeedbackForm'
+import { submitInternFeedback } from '../services/feedbackService'
 
 export default function InternPage() {
   return (
-    <div className="role-page intern-page">
+    <main className="role-page intern-page">
       <section className="page-hero intern-hero">
         <div>
           <span className="eyebrow">THỰC TẬP SINH</span>
           <h1>Chia sẻ điều bạn muốn cải thiện.</h1>
           <p>Góp ý của bạn giúp trải nghiệm thực tập ngày một tốt hơn.</p>
         </div>
-        <div className="intern-hero-art" aria-hidden="true"><span>✎</span></div>
+        <div className="intern-hero-art" aria-hidden="true">✎</div>
       </section>
 
       <section className="intern-layout">
@@ -22,7 +23,7 @@ export default function InternPage() {
             </div>
             <span className="step-mark">01 <span>/ 01</span></span>
           </div>
-          <FeedbackForm />
+          <FeedbackForm submitAction={submitInternFeedback} />
         </div>
 
         <aside className="privacy-card">
@@ -34,6 +35,6 @@ export default function InternPage() {
           <span className="privacy-footnote">Tối thiểu 10, tối đa 1.000 ký tự</span>
         </aside>
       </section>
-    </div>
+    </main>
   )
 }

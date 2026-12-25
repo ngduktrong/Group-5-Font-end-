@@ -12,6 +12,7 @@ const roles = [
 
 function readRole() {
   const path = window.location.pathname.replace(/\/+$/, '')
+  if (!path) return 'intern'
   const role = path.slice(1)
   return roles.some((item) => item.id === role) ? role : ''
 }
