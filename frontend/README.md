@@ -2,6 +2,14 @@
 
 Frontend React/Vite này chạy riêng và gọi backend qua HTTP API. Backend phải được clone/chạy riêng.
 
+## Giao diện theo vai trò
+
+- **Owner:** xem tổng quan dữ liệu hiện có, chọn chủ đề để tải góp ý tương ứng. Tỷ lệ chính xác chưa được hiển thị vì backend chưa cung cấp API đo trên bộ câu mẫu đã gắn nhãn.
+- **Ban quản lý:** xem toàn bộ góp ý cùng thời gian gửi và chủ đề.
+- **Thực tập sinh:** gửi góp ý ẩn danh qua form.
+
+Trang đầu cho phép chọn giao diện; có thể mở trực tiếp bằng `?role=owner`, `?role=management` hoặc `?role=intern`. Đây là lựa chọn giao diện mẫu, chưa phải cơ chế đăng nhập/phân quyền phía máy chủ.
+
 ## Yêu cầu
 
 - Node.js 20.19+ hoặc 22.12+ (theo yêu cầu Vite 7)
