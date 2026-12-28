@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from 'react'
 import FeedbackList from '../components/FeedbackList'
 import { listFeedbacks, listTopics } from '../services/feedbackService'
 
+const AUTO_TOPIC_SOURCES = new Set(['classified', 'keyword', 'llm'])
+
 export default function OwnerPage() {
   const [topics, setTopics] = useState([])
   const [allFeedbacks, setAllFeedbacks] = useState([])
@@ -72,7 +74,7 @@ export default function OwnerPage() {
   }, [selectedTopic, refreshKey])
 
   const classifiedCount = useMemo(
-    () => allFeedbacks.filter((feedback) => feedback.topic_source === 'classified').length,
+    () => allFeedbacks.filter((feedback) => AUTO_TOPIC_SOURCES.has(feedback.topic_source)).length,
     [allFeedbacks],
   )
 
