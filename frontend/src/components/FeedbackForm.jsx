@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { submitFeedback } from '../services/feedbackService'
 
 export default function FeedbackForm({ onSubmitSuccess, submitAction = submitFeedback }) {
@@ -6,16 +7,19 @@ export default function FeedbackForm({ onSubmitSuccess, submitAction = submitFee
   const [status, setStatus] = useState('')
   const [statusType, setStatusType] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [isSent, setIsSent] = useState(false)
+  const thanksRef = useRef(null)
+  const messageRef = useRef(null)
   const trimmedLength = message.trim().length
 
   useEffect(() => {
-    if (statusType !== 'success') return
-    const timer = window.setTimeout(() => {
-      setStatus('')
-      setStatusType('')
-    }, 3000)
-    return () => window.clearTimeout(timer)
-  }, [statusType])
+    if (isSent) thanksRef.current?.focus()
+  }, [isSent])
+
+  function writeAnother() {
+    flushSync(() => setIsSent(false))
+    messageRef.current?.focus()
+  }
 
   async function handleSubmit(event) {
     event.preventDefault()
@@ -39,9 +43,9 @@ export default function FeedbackForm({ onSubmitSuccess, submitAction = submitFee
 
     try {
       await submitAction({ content: message })
-      setStatus('Gửi góp ý thành công.')
-      setStatusType('success')
+      setStatus('')
       setMessage('')
+      setIsSent(true)
       onSubmitSuccess?.()
     } catch (error) {
       setStatus(error.message || 'Gửi góp ý thất bại. Vui lòng thử lại.')
@@ -51,12 +55,26 @@ export default function FeedbackForm({ onSubmitSuccess, submitAction = submitFee
     }
   }
 
+  if (isSent) {
+    return (
+      <div className="feedback-thanks">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 12.5l4.5 4.5L19 7.5" />
+        </svg>
+        <h2 ref={thanksRef} tabIndex={-1}>Đã nhận góp ý của bạn</h2>
+        <p>Cảm ơn bạn đã chia sẻ.</p>
+        <button type="button" onClick={writeAnother}>Gửi góp ý khác</button>
+      </div>
+    )
+  }
+
   return (
     <form className="feedback-form" onSubmit={handleSubmit}>
       <div className="message-card">
         <label htmlFor="message">Góp ý của bạn</label>
         <textarea
           id="message"
+          ref={messageRef}
           value={message}
           onChange={(event) => {
             setMessage(event.target.value)
@@ -80,13 +98,7 @@ export default function FeedbackForm({ onSubmitSuccess, submitAction = submitFee
         {status ? (
           <p
             role="status"
-            className={
-              statusType === 'success'
-                ? 'feedback-success'
-                : statusType === 'error'
-                  ? 'feedback-error'
-                  : ''
-            }
+            className={statusType === 'error' ? 'feedback-error' : ''}
           >
             {status}
           </p>
