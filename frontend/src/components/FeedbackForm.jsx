@@ -69,13 +69,14 @@ export default function FeedbackForm({ onSubmitSuccess, submitAction = submitFee
   }
 
   return (
-    <form className="feedback-form" onSubmit={handleSubmit}>
+    <form className="feedback-form" onSubmit={handleSubmit} aria-busy={isSubmitting}>
       <div className="message-card">
         <label htmlFor="message">Góp ý của bạn</label>
         <textarea
           id="message"
           ref={messageRef}
           value={message}
+          readOnly={isSubmitting}
           onChange={(event) => {
             setMessage(event.target.value)
             setStatus('')
@@ -93,6 +94,7 @@ export default function FeedbackForm({ onSubmitSuccess, submitAction = submitFee
 
       <div className="form-actions">
         <button type="submit" disabled={isSubmitting}>
+          {isSubmitting && <span className="spinner" aria-hidden="true" />}
           {isSubmitting ? 'Đang gửi…' : 'Gửi góp ý'}
         </button>
         {status ? (
