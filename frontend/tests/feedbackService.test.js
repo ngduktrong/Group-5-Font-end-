@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { afterEach, test } from 'node:test'
-import { listFeedbacks, listTopics } from '../src/services/feedbackService.js'
+import { listFeedbacks, listTopics, updateFeedbackTopic } from '../src/services/feedbackService.js'
 
 const originalFetch = globalThis.fetch
 
@@ -62,4 +62,37 @@ test('surfaces API errors when loading topics', async () => {
   })
 
   await assert.rejects(listTopics(), { message: 'Topics unavailable' })
+})
+
+test('sends the new topic to the update API and returns the saved feedback', async () => {
+  const saved = { id: 5, content: 'Mentor trả lời chậm', topic: 'Mentor', original_topic: 'Khác' }
+  let request
+  globalThis.fetch = async (url, options) => {
+    request = { url, ...options }
+    return { ok: true, json: async () => saved }
+  }
+
+  assert.deepEqual(await updateFeedbackTopic(5, 'Mentor'), saved)
+  assert.equal(request.url, '/api/v1/feedbacks/5/topic')
+  assert.equal(request.method, 'PATCH')
+  assert.equal(request.headers['Content-Type'], 'application/json')
+  assert.deepEqual(JSON.parse(request.body), { topic: 'Mentor' })
+})
+
+for (const [status, message] of [
+  [404, /Không tìm thấy góp ý/],
+  [422, /Chủ đề này không còn/],
+  [500, /Chưa lưu được chủ đề/],
+]) {
+  test(`explains a ${status} error when updating a topic`, async () => {
+    globalThis.fetch = async () => ({ ok: false, status, json: async () => ({ detail: 'Error' }) })
+    await assert.rejects(updateFeedbackTopic(5, 'Mentor'), { message })
+  })
+}
+
+test('explains a network failure when updating a topic', async () => {
+  globalThis.fetch = async () => {
+    throw new TypeError('Failed to fetch')
+  }
+  await assert.rejects(updateFeedbackTopic(5, 'Mentor'), { message: /Không kết nối được/ })
 })

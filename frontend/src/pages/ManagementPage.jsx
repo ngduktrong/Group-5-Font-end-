@@ -27,6 +27,10 @@ export default function ManagementPage() {
     setVisibleCount(PAGE_SIZE)
   }
 
+  function replaceFeedback(saved) {
+    setFeedbacks((items) => items.map((item) => (item.id === saved.id ? saved : item)))
+  }
+
   useEffect(() => {
     const controller = new AbortController()
 
@@ -102,6 +106,8 @@ export default function ManagementPage() {
           isLoading={isLoading}
           error={error}
           emptyMessage={selectedTopic ? `Chưa có góp ý nào thuộc chủ đề “${selectedTopic}”.` : 'Chưa có góp ý nào.'}
+          topics={topics}
+          onTopicSaved={replaceFeedback}
         />
         {!isLoading && !error && feedbacks.length > visibleCount && (
           <button className="load-more" type="button" onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}>

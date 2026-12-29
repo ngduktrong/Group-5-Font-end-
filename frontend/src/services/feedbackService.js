@@ -115,3 +115,28 @@ export async function submitInternFeedback(feedback) {
 
   return response.json()
 }
+
+export async function updateFeedbackTopic(feedbackId, topic) {
+  let response
+  try {
+    response = await fetch(`${API_BASE_URL}/api/v1/feedbacks/${feedbackId}/topic`, {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ topic }),
+    })
+  } catch {
+    throw new Error('Không kết nối được máy chủ. Vui lòng thử lại.')
+  }
+
+  if (response.status === 404) {
+    throw new Error('Không tìm thấy góp ý này. Vui lòng tải lại trang.')
+  }
+  if (response.status === 422) {
+    throw new Error('Chủ đề này không còn trong danh sách. Vui lòng tải lại trang.')
+  }
+  if (!response.ok) throw new Error('Chưa lưu được chủ đề. Vui lòng thử lại.')
+
+  return response.json()
+}
