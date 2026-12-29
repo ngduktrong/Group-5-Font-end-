@@ -2,12 +2,13 @@ import { useEffect, useState } from 'react'
 import OwnerPage from './pages/OwnerPage'
 import ManagementPage from './pages/ManagementPage'
 import InternPage from './pages/InternPage'
+import BoxIllustration from './components/BoxIllustration'
 import './styles/feedback.css'
 
 const roles = [
-  { id: 'owner', label: 'Owner', detail: 'Theo dõi và rà soát' },
-  { id: 'management', label: 'Ban quản lý', detail: 'Xem toàn bộ góp ý' },
-  { id: 'intern', label: 'Thực tập sinh', detail: 'Gửi góp ý ẩn danh' },
+  { id: 'owner', label: 'Owner' },
+  { id: 'management', label: 'Ban quản lý' },
+  { id: 'intern', label: 'Thực tập sinh' },
 ]
 
 function readRole() {
@@ -48,15 +49,12 @@ export default function App() {
       <header className="topbar">
         <div className="topbar-inner">
           <button className="brand" type="button" onClick={() => navigateTo(isInternRoute ? 'intern' : '')} aria-label={isInternRoute ? 'Hộp góp ý' : 'Về trang chọn giao diện'}>
-            <span className="brand-mark" aria-hidden="true">G</span>
-            <span className="brand-copy">
-              <strong>Hộp góp ý</strong>
-              <small>Không gian thực tập</small>
-            </span>
+            <img src="/logo.svg" alt="" width="32" height="32" />
+            Hộp góp ý thực tập
           </button>
           {isOwnerRoute ? (
-            <span className="owner-route-label"><span className="owner-route-dot" /> OWNER WORKSPACE</span>
-          ) : !isInternRoute && (
+            <span className="owner-route-label">Owner</span>
+          ) : !isInternRoute && page && (
             <nav className="role-nav" aria-label="Chọn giao diện theo vai trò">
               {roles.map((role) => (
                 <button
@@ -77,37 +75,39 @@ export default function App() {
       <main className="app-main">
         {page || <RoleChooser onSelect={navigateTo} />}
       </main>
-      <footer className="app-footer">Hộp góp ý thực tập <span>·</span> Chia sẻ để cùng tốt hơn</footer>
+      <footer className="app-footer">Hộp góp ý thực tập. Chia sẻ để cùng tốt hơn.</footer>
     </div>
   )
 }
 
-function RoleChooser({ onSelect }) {
-  const descriptions = {
-    owner: 'Theo dõi tổng quan, xem mức độ phân loại và rà soát góp ý theo chủ đề.',
-    management: 'Đọc toàn bộ góp ý cùng thời gian gửi và chủ đề được phân loại.',
-    intern: 'Gửi chia sẻ ẩn danh trong vài phút. Không cần tạo tài khoản.',
-  }
+const entrances = [
+  { id: 'intern', title: 'Thực tập sinh', description: 'Gửi góp ý, không cần tài khoản.', action: 'Gửi góp ý' },
+  { id: 'management', title: 'Ban quản lý', description: 'Đọc, lọc và sửa chủ đề góp ý.', action: 'Xem góp ý' },
+  { id: 'owner', title: 'Owner', description: 'Theo dõi số liệu theo chủ đề.', action: 'Xem tổng quan' },
+]
 
+function RoleChooser({ onSelect }) {
   return (
-    <section className="chooser-page">
-      <div className="chooser-heading">
-        <span className="eyebrow">WORKSPACE THỰC TẬP</span>
-        <h1>Chọn không gian làm việc</h1>
-        <p>Mỗi giao diện được sắp xếp theo nhu cầu của từng vai trò.</p>
-      </div>
-      <div className="role-cards">
-        {roles.map((role, index) => (
+    <div className="chooser-page">
+      <section className="chooser-hero">
+        <div className="chooser-hero-inner">
+          <div>
+            <h1>Góp ý ẩn danh cho kỳ thực tập tốt hơn</h1>
+            <p>Thực tập sinh gửi, hệ thống gắn chủ đề, ban quản lý đọc và xử lý.</p>
+          </div>
+          <BoxIllustration />
+        </div>
+      </section>
+      <section className="role-cards" aria-label="Chọn vai trò">
+        {entrances.map((role) => (
           <button className="role-card" key={role.id} type="button" onClick={() => onSelect(role.id)}>
-            <span className={`role-card-icon role-card-icon-${role.id}`} aria-hidden="true">{['◈', '▤', '↗'][index]}</span>
-            <span className="role-card-title">{role.label}</span>
-            <span className="role-card-detail">{role.detail}</span>
-            <span className="role-card-description">{descriptions[role.id]}</span>
-            <span className="role-card-action">Mở giao diện <span aria-hidden="true">→</span></span>
+            <span className="role-card-title">{role.title}</span>
+            <span className="role-card-description">{role.description}</span>
+            <span className="role-card-action">{role.action}</span>
           </button>
         ))}
-      </div>
+      </section>
       <p className="chooser-note">Đây là bộ chọn giao diện mẫu; hệ thống hiện chưa có đăng nhập và phân quyền ở phía máy chủ.</p>
-    </section>
+    </div>
   )
 }

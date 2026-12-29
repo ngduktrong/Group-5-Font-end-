@@ -1,40 +1,37 @@
+import BoxIllustration from '../components/BoxIllustration'
 import FeedbackForm from '../components/FeedbackForm'
+import TopicIcon from '../components/TopicIcon'
 import { submitInternFeedback } from '../services/feedbackService'
+
+const suggestions = [
+  ['Cơ sở vật chất', 'Phòng, máy, mạng'],
+  ['Lịch học', 'Giờ giấc, trùng lịch'],
+  ['Dự án', 'Khối lượng, phân công'],
+  ['Mentor', 'Hỗ trợ, phản hồi'],
+]
 
 export default function InternPage() {
   return (
-    <main className="role-page intern-page">
-      <section className="page-hero intern-hero">
-        <div>
-          <span className="eyebrow">THỰC TẬP SINH</span>
-          <h1>Chia sẻ điều bạn muốn cải thiện.</h1>
-          <p>Góp ý của bạn giúp trải nghiệm thực tập ngày một tốt hơn.</p>
-        </div>
-        <div className="intern-hero-art" aria-hidden="true">✎</div>
-      </section>
-
-      <section className="intern-layout">
-        <div className="content-panel intern-form-panel">
-          <div className="panel-heading">
-            <div>
-              <span className="eyebrow">GỬI CHIA SẺ</span>
-              <h2>Góp ý của bạn</h2>
-              <p>Chỉ cần viết điều bạn muốn nhóm biết.</p>
-            </div>
-            <span className="step-mark">01 <span>/ 01</span></span>
-          </div>
-          <FeedbackForm submitAction={submitInternFeedback} />
-        </div>
-
-        <aside className="privacy-card">
-          <span className="privacy-icon" aria-hidden="true">◇</span>
-          <h2>Chia sẻ an tâm</h2>
-          <p>Hệ thống không yêu cầu tên hay email người gửi.</p>
-          <div className="privacy-divider" />
-          <p className="privacy-tip"><strong>Mẹo nhỏ</strong><br />Đừng ghi thông tin cá nhân vào nội dung góp ý.</p>
-          <span className="privacy-footnote">Tối thiểu 10, tối đa 1.000 ký tự</span>
-        </aside>
-      </section>
-    </main>
+    <div className="intern-page">
+      <div className="intern-inner">
+        <section className="intern-side">
+          <h1>Chia sẻ điều bạn muốn cải thiện</h1>
+          <h2>Bạn có thể nói về bất cứ điều gì, ví dụ</h2>
+          <ul>
+            {suggestions.map(([topic, examples]) => (
+              <li key={topic}>
+                <TopicIcon topic={topic} />
+                <div>
+                  <strong>{topic}</strong>
+                  <span>{examples}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <BoxIllustration />
+        </section>
+        <FeedbackForm submitAction={submitInternFeedback} />
+      </div>
+    </div>
   )
 }
