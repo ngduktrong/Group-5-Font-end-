@@ -34,7 +34,7 @@ export default function FeedbackForm({ onSubmitSuccess, submitAction = submitFee
     }
 
     setIsSubmitting(true)
-    setStatus('Đang gửi...')
+    setStatus('Đang gửi…')
     setStatusType('')
 
     try {
@@ -53,41 +53,47 @@ export default function FeedbackForm({ onSubmitSuccess, submitAction = submitFee
 
   return (
     <form className="feedback-form" onSubmit={handleSubmit}>
-      <label htmlFor="message">Góp ý (10–1.000 ký tự)</label>
-      <textarea
-        id="message"
-        value={message}
-        onChange={(event) => {
-          setMessage(event.target.value)
-          setStatus('')
-          setStatusType('')
-        }}
-        placeholder="không điền thông tin cá nhân"
-        required
-        minLength={10}
-        maxLength={1000}
-        aria-describedby="message-count"
-        aria-invalid={statusType === 'error' ? 'true' : 'false'}
-      />
-      <small id="message-count">{trimmedLength.toLocaleString('vi-VN')}/1.000 ký tự</small>
+      <div className="message-card">
+        <label htmlFor="message">Góp ý của bạn</label>
+        <textarea
+          id="message"
+          value={message}
+          onChange={(event) => {
+            setMessage(event.target.value)
+            setStatus('')
+            setStatusType('')
+          }}
+          placeholder="Ví dụ: Phòng lab tầng 4 buổi chiều hơi nóng…"
+          required
+          minLength={10}
+          maxLength={1000}
+          aria-describedby="message-count"
+          aria-invalid={statusType === 'error' ? 'true' : 'false'}
+        />
+        <small id="message-count">{trimmedLength.toLocaleString('vi-VN')}/1.000 ký tự, tối thiểu 10</small>
+      </div>
 
-      <button type="submit" disabled={isSubmitting}>
-        {isSubmitting ? 'Đang gửi...' : 'Gửi góp ý'}
-      </button>
-      {status && (
-        <p
-          role="status"
-          className={
-            statusType === 'success'
-              ? 'feedback-toast feedback-success'
-              : statusType === 'error'
-                ? 'feedback-error'
-                : ''
-          }
-        >
-          {status}
-        </p>
-      )}
+      <div className="form-actions">
+        <button type="submit" disabled={isSubmitting}>
+          {isSubmitting ? 'Đang gửi…' : 'Gửi góp ý'}
+        </button>
+        {status ? (
+          <p
+            role="status"
+            className={
+              statusType === 'success'
+                ? 'feedback-success'
+                : statusType === 'error'
+                  ? 'feedback-error'
+                  : ''
+            }
+          >
+            {status}
+          </p>
+        ) : (
+          <p>Không cần tên hay email. Đừng ghi thông tin cá nhân vào góp ý.</p>
+        )}
+      </div>
     </form>
   )
 }

@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { updateFeedbackTopic } from '../services/feedbackService'
+import TopicTag from './TopicTag'
 
 export default function TopicEditor({ feedback, topics, onSaved, onSaveError }) {
   const [isEditing, setIsEditing] = useState(false)
@@ -47,7 +48,7 @@ export default function TopicEditor({ feedback, topics, onSaved, onSaveError }) 
   if (!isEditing) {
     return (
       <div className="topic-editor">
-        <span className="feedback-topic">{currentTopic || 'Chưa có chủ đề'}</span>
+        <TopicTag topic={currentTopic} />
         <button className="topic-edit-button" type="button" ref={editButtonRef} onClick={openEditor}>
           Sửa chủ đề
         </button>

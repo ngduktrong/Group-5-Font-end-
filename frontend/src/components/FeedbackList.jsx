@@ -1,4 +1,6 @@
+import { formatDateTime } from '../utils/formatDate'
 import TopicEditor from './TopicEditor'
+import TopicTag from './TopicTag'
 
 export default function FeedbackList({
   items,
@@ -15,31 +17,24 @@ export default function FeedbackList({
 
   return (
     <ul className="feedback-list-items">
-      {items.map((feedback) => {
-        const date = new Date(feedback.created_at)
-        const formattedDate = Number.isNaN(date.getTime())
-          ? 'Thời gian không xác định'
-          : new Intl.DateTimeFormat('vi-VN', { dateStyle: 'medium', timeStyle: 'short' }).format(date)
-
-        return (
-          <li className="feedback-card" key={feedback.id}>
-            <p className="feedback-content">{feedback.content}</p>
-            <div className="feedback-meta">
-              {onTopicSaved && topics.length > 0 ? (
-                <TopicEditor
-                  feedback={feedback}
-                  topics={topics}
-                  onSaved={onTopicSaved}
-                  onSaveError={onTopicSaveError}
-                />
-              ) : (
-                <span className="feedback-topic">{feedback.topic || 'Chưa có chủ đề'}</span>
-              )}
-              <time dateTime={feedback.created_at}>{formattedDate}</time>
-            </div>
-          </li>
-        )
-      })}
+      {items.map((feedback) => (
+        <li className="feedback-card" key={feedback.id}>
+          <p className="feedback-content">{feedback.content}</p>
+          <div className="feedback-meta">
+            {onTopicSaved && topics.length > 0 ? (
+              <TopicEditor
+                feedback={feedback}
+                topics={topics}
+                onSaved={onTopicSaved}
+                onSaveError={onTopicSaveError}
+              />
+            ) : (
+              <TopicTag topic={feedback.topic} />
+            )}
+            <time dateTime={feedback.created_at}>{formatDateTime(feedback.created_at)}</time>
+          </div>
+        </li>
+      ))}
     </ul>
   )
 }
