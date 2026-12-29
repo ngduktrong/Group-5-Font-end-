@@ -137,6 +137,16 @@ button { -webkit-tap-highlight-color: transparent; }
 .feedback-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; margin-top: .9rem; color: #858fa0; font-size: .75rem; }
 .feedback-topic { padding: .32rem .65rem; border: 1px solid #e1eeeb; border-radius: 99px; color: #397b74; background: #f1f8f6; font-size: .71rem; font-weight: 700; }
 .feedback-meta time { font-variant-numeric: tabular-nums; }
+.topic-editor { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.topic-editor select { min-height: 44px; max-width: 100%; border: 1px solid #dce2eb; border-radius: 11px; padding: .5rem .7rem; color: #303d51; background: #fff; font-size: .8rem; }
+.topic-edit-button, .topic-save-button { min-height: 44px; border: 1px solid transparent; border-radius: 11px; padding: .5rem .8rem; font-size: .76rem; font-weight: 700; cursor: pointer; }
+.topic-edit-button { color: var(--teal-dark); background: transparent; }
+.topic-edit-button:hover:not(:disabled) { background: #f1f8f6; }
+.topic-save-button { color: #fff; background: var(--teal); }
+.topic-save-button:hover:not(:disabled) { background: var(--teal-dark); }
+.topic-edit-button:disabled, .topic-save-button:disabled { opacity: .55; cursor: not-allowed; }
+.topic-editor select:focus-visible, .topic-edit-button:focus-visible, .topic-save-button:focus-visible { outline: 3px solid #32877d66; outline-offset: 2px; }
+.topic-editor-error { flex-basis: 100%; margin: 0; color: #9b4644; font-size: .78rem; line-height: 1.5; }
 .load-more { display: block; min-height: 44px; margin: 1.1rem auto 0; border: 1px solid #cfe3e0; border-radius: 11px; padding: .65rem 1.2rem; color: var(--teal-dark); background: #fff; font-weight: 700; cursor: pointer; }
 .load-more:hover { background: #f1f8f6; }
 .load-more:focus-visible { outline: 3px solid #32877d66; outline-offset: 2px; }
