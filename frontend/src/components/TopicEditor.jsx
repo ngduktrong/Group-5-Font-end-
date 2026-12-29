@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { updateFeedbackTopic } from '../services/feedbackService'
 
-export default function TopicEditor({ feedback, topics, onSaved }) {
+export default function TopicEditor({ feedback, topics, onSaved, onSaveError }) {
   const [isEditing, setIsEditing] = useState(false)
   const [topic, setTopic] = useState('')
   const [isSaving, setIsSaving] = useState(false)
@@ -38,6 +38,7 @@ export default function TopicEditor({ feedback, topics, onSaved }) {
       closeEditor()
     } catch (saveError) {
       setError(saveError.message)
+      onSaveError?.(saveError.message)
     } finally {
       setIsSaving(false)
     }

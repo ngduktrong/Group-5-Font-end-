@@ -17,6 +17,11 @@ export default function ManagementPage() {
   const [feedbackCount, setFeedbackCount] = useState(0)
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState('')
+  const [toast, setToast] = useState(null)
+
+  function showToast(type, message) {
+    setToast({ type, message, id: Date.now() })
+  }
 
   function changeTopic(topic) {
     const url = new URL(window.location.href)
@@ -28,8 +33,24 @@ export default function ManagementPage() {
   }
 
   function replaceFeedback(saved) {
-    setFeedbacks((items) => items.map((item) => (item.id === saved.id ? saved : item)))
+    if (selectedTopic && saved.topic !== selectedTopic) {
+      setFeedbacks((items) => items.filter((item) => item.id !== saved.id))
+      setFeedbackCount((count) => Math.max(0, count - 1))
+    } else {
+      setFeedbacks((items) => items.map((item) => (item.id === saved.id ? saved : item)))
+    }
+    showToast('success', `Đã cập nhật chủ đề thành “${saved.topic || 'Chưa có chủ đề'}”.`)
   }
+
+  function handleTopicSaveError(message) {
+    showToast('error', message || 'Chưa lưu được chủ đề. Vui lòng thử lại.')
+  }
+
+  useEffect(() => {
+    if (!toast) return undefined
+    const timer = window.setTimeout(() => setToast(null), 4000)
+    return () => window.clearTimeout(timer)
+  }, [toast])
 
   useEffect(() => {
     const controller = new AbortController()
@@ -96,6 +117,26 @@ export default function ManagementPage() {
           </label>
         </div>
         {topicsError && <p className="error-panel" role="alert">{topicsError}</p>}
+        {toast && (
+          <div
+            className={`topic-toast ${toast.type === 'error' ? 'is-error' : 'is-success'}`}
+            role={toast.type === 'error' ? 'alert' : 'status'}
+            aria-live={toast.type === 'error' ? 'assertive' : 'polite'}
+          >
+            <span className="topic-toast-icon" aria-hidden="true">
+              {toast.type === 'error' ? '!' : '✓'}
+            </span>
+            <span className="topic-toast-message">{toast.message}</span>
+            <button
+              className="topic-toast-close"
+              type="button"
+              aria-label="Đóng thông báo"
+              onClick={() => setToast(null)}
+            >
+              ×
+            </button>
+          </div>
+        )}
         <div className="list-summary" aria-live="polite">
           {!isLoading && !error && feedbackCount > 0 && (
             <strong>Đang hiện {Math.min(visibleCount, feedbackCount)}/{feedbackCount} góp ý</strong>
@@ -108,6 +149,7 @@ export default function ManagementPage() {
           emptyMessage={selectedTopic ? `Chưa có góp ý nào thuộc chủ đề “${selectedTopic}”.` : 'Chưa có góp ý nào.'}
           topics={topics}
           onTopicSaved={replaceFeedback}
+          onTopicSaveError={handleTopicSaveError}
         />
         {!isLoading && !error && feedbacks.length > visibleCount && (
           <button className="load-more" type="button" onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}>
