@@ -1,6 +1,14 @@
 import TopicEditor from './TopicEditor'
 
-export default function FeedbackList({ items, isLoading, error, emptyMessage, topics = [], onTopicSaved }) {
+export default function FeedbackList({
+  items,
+  isLoading,
+  error,
+  emptyMessage,
+  topics = [],
+  onTopicSaved,
+  onTopicSaveError,
+}) {
   if (isLoading) return <p className="state-panel" role="status">Đang tải góp ý…</p>
   if (error) return <p className="error-panel" role="alert">{error}</p>
   if (items.length === 0) return <p className="empty-panel" role="status">{emptyMessage}</p>
@@ -18,7 +26,12 @@ export default function FeedbackList({ items, isLoading, error, emptyMessage, to
             <p className="feedback-content">{feedback.content}</p>
             <div className="feedback-meta">
               {onTopicSaved && topics.length > 0 ? (
-                <TopicEditor feedback={feedback} topics={topics} onSaved={onTopicSaved} />
+                <TopicEditor
+                  feedback={feedback}
+                  topics={topics}
+                  onSaved={onTopicSaved}
+                  onSaveError={onTopicSaveError}
+                />
               ) : (
                 <span className="feedback-topic">{feedback.topic || 'Chưa có chủ đề'}</span>
               )}
