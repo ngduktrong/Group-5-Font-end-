@@ -148,17 +148,22 @@ button { -webkit-tap-highlight-color: transparent; }
 .topic-editor select:focus-visible, .topic-edit-button:focus-visible, .topic-save-button:focus-visible { outline: 3px solid #32877d66; outline-offset: 2px; }
 .topic-editor-error { flex-basis: 100%; margin: 0; color: #9b4644; font-size: .78rem; line-height: 1.5; }
 .topic-toast {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 1000;
   display: flex;
   align-items: center;
   gap: .65rem;
-  margin-top: 1rem;
-  padding: .75rem 1rem;
+  width: min(420px, calc(100vw - 2rem));
+  padding: .85rem 1rem;
   border: 1px solid transparent;
   border-radius: 13px;
   font-size: .86rem;
   font-weight: 600;
   line-height: 1.45;
-  animation: toast-slide-in .18s ease-out;
+  box-shadow: 0 12px 32px rgba(23, 43, 77, 0.14);
+  animation: toast-slide-in .2s ease-out;
 }
 .topic-toast.is-success {
   color: #1f5c53;
@@ -208,8 +213,16 @@ button { -webkit-tap-highlight-color: transparent; }
 .topic-toast-close:hover { opacity: 1; background: #0000000d; }
 .topic-toast-close:focus-visible { outline: 3px solid #32877d66; outline-offset: 2px; }
 @keyframes toast-slide-in {
-  from { opacity: 0; transform: translateY(-4px); }
+  from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 500px) {
+  .topic-toast {
+    right: 1rem;
+    bottom: 1rem;
+    left: 1rem;
+    width: auto;
+  }
 }
 .load-more { display: block; min-height: 44px; margin: 1.1rem auto 0; border: 1px solid #cfe3e0; border-radius: 11px; padding: .65rem 1.2rem; color: var(--teal-dark); background: #fff; font-weight: 700; cursor: pointer; }
 .load-more:hover { background: #f1f8f6; }
