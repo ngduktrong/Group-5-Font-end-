@@ -3,6 +3,7 @@ import TopicEditor from './TopicEditor'
 import TopicTag from './TopicTag'
 import PriorityBadge from './PriorityBadge'
 
+// ## Hiển thị danh sách góp ý kèm chủ đề, mức ưu tiên và trạng thái tải hoặc lỗi.
 export default function FeedbackList({
   items,
   isLoading,
