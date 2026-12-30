@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import FeedbackList from '../components/FeedbackList'
+import FeedbackSort from '../components/FeedbackSort'
 import PageBanner from '../components/PageBanner'
 import TopicIcon from '../components/TopicIcon'
 import { listFeedbacks, listTopics } from '../services/feedbackService'
@@ -7,12 +8,14 @@ import { countByTopic } from '../utils/countByTopic'
 import { formatDateTime } from '../utils/formatDate'
 import { topicStyle } from '../utils/topicColor'
 
+// ## Hiển thị tổng quan và danh sách góp ý theo chủ đề, thứ tự sắp xếp đã chọn.
 export default function OwnerPage() {
   const [topics, setTopics] = useState([])
   const [allFeedbacks, setAllFeedbacks] = useState([])
   const [visibleFeedbacks, setVisibleFeedbacks] = useState([])
   const [visibleCount, setVisibleCount] = useState(0)
   const [selectedTopic, setSelectedTopic] = useState('')
+  const [sort, setSort] = useState('newest')
   const [isLoadingTopics, setIsLoadingTopics] = useState(true)
   const [isLoadingFeedbacks, setIsLoadingFeedbacks] = useState(true)
   const [topicsError, setTopicsError] = useState('')
@@ -55,8 +58,9 @@ export default function OwnerPage() {
     const controller = new AbortController()
     setFeedbacksError('')
 
-    listFeedbacks(selectedTopic, { signal: controller.signal })
+    listFeedbacks(selectedTopic, { signal: controller.signal, sort })
       .then((result) => {
+        if (controller.signal.aborted) return
         setVisibleFeedbacks(result.items)
         setVisibleCount(result.count)
         if (!selectedTopic) setAllFeedbacks(result.items)
@@ -74,7 +78,7 @@ export default function OwnerPage() {
       })
 
     return () => controller.abort()
-  }, [selectedTopic, refreshKey])
+  }, [selectedTopic, refreshKey, sort])
 
   const classifiedCount = useMemo(
     () => allFeedbacks.filter((feedback) => feedback.topic_source === 'classified').length,
@@ -102,6 +106,7 @@ export default function OwnerPage() {
   // Chưa tải được dữ liệu thì hiện gạch ngang, không hiện số 0.
   const hasNoData = allFeedbacks.length === 0 && (isLoadingFeedbacks || Boolean(feedbacksError))
 
+  // ## Lọc theo chủ đề và cuộn tới danh sách, giữ nguyên cách sắp xếp đang dùng.
   function selectTopic(topic) {
     if (topic !== selectedTopic) setIsLoadingFeedbacks(true)
     setSelectedTopic(topic)
@@ -110,6 +115,12 @@ export default function OwnerPage() {
       behavior: reduceMotion ? 'auto' : 'smooth',
       block: 'start',
     })
+  }
+
+  // ## Tải lại danh sách theo thứ tự mới và hiển thị trạng thái chờ trong lúc tải.
+  function changeSort(value) {
+    setIsLoadingFeedbacks(true)
+    setSort(value)
   }
 
   return (
@@ -185,12 +196,13 @@ export default function OwnerPage() {
           <div className="panel-heading">
             <div>
               <h2 id="owner-feedback-title">{selectedTopic || 'Tất cả góp ý'}</h2>
-              <p aria-live="polite">{!isLoadingFeedbacks && !feedbacksError && visibleCount > 0 && `${visibleCount} góp ý, mới nhất ở trên.`}</p>
+              <p aria-live="polite">{!isLoadingFeedbacks && !feedbacksError && visibleCount > 0 && `${visibleCount} góp ý, ${sort === 'priority' ? 'high → medium → low; cùng mức thì mới nhất trước' : 'mới nhất ở trên'}.`}</p>
             </div>
             <button className="clear-filter-button" type="button" onClick={() => selectTopic('')} disabled={!selectedTopic}>
               Xem tất cả
             </button>
           </div>
+          <FeedbackSort value={sort} onChange={changeSort} />
           <FeedbackList
             items={visibleFeedbacks}
             isLoading={isLoadingFeedbacks}
