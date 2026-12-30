@@ -6,177 +6,195 @@ TAP version 13
 # Subtest: loads topic choices from the topics API
 ok 1 - loads topic choices from the topics API
   ---
-  duration_ms: 2.2177
+  duration_ms: 1.503
   type: 'test'
   ...
 # Subtest: filters feedback with an encoded topic and uses API count
 ok 2 - filters feedback with an encoded topic and uses API count
   ---
-  duration_ms: 0.8016
+  duration_ms: 0.8763
   type: 'test'
   ...
 # Subtest: loads all feedback and derives count from the returned array
 ok 3 - loads all feedback and derives count from the returned array
   ---
-  duration_ms: 0.413
+  duration_ms: 0.342
   type: 'test'
   ...
 # Subtest: preserves the empty filtered result and zero count from the API
 ok 4 - preserves the empty filtered result and zero count from the API
   ---
-  duration_ms: 0.3665
+  duration_ms: 0.2214
   type: 'test'
   ...
 # Subtest: requests priority order and preserves API order for topic all
 ok 5 - requests priority order and preserves API order for topic all
   ---
-  duration_ms: 0.8112
+  duration_ms: 0.5946
   type: 'test'
   ...
 # Subtest: requests priority order and preserves API order for topic Cơ sở vật chất & lịch học
 ok 6 - requests priority order and preserves API order for topic Cơ sở vật chất & lịch học
   ---
-  duration_ms: 0.4141
+  duration_ms: 0.2799
+  type: 'test'
+  ...
+# Subtest: requests priority_asc order and preserves API order for topic all
+ok 7 - requests priority_asc order and preserves API order for topic all
+  ---
+  duration_ms: 0.2297
+  type: 'test'
+  ...
+# Subtest: requests priority_asc order and preserves API order for topic Cơ sở vật chất & lịch học
+ok 8 - requests priority_asc order and preserves API order for topic Cơ sở vật chất & lịch học
+  ---
+  duration_ms: 0.2096
   type: 'test'
   ...
 # Subtest: switches from priority back to newest while keeping the selected topic
-ok 7 - switches from priority back to newest while keeping the selected topic
+ok 9 - switches from priority back to newest while keeping the selected topic
   ---
-  duration_ms: 0.5125
+  duration_ms: 1.1012
   type: 'test'
   ...
 # Subtest: surfaces API errors when requesting priority order
-ok 8 - surfaces API errors when requesting priority order
+ok 10 - surfaces API errors when requesting priority order
   ---
-  duration_ms: 0.5641
+  duration_ms: 0.7117
   type: 'test'
   ...
 # Subtest: surfaces API errors when loading topics
-ok 9 - surfaces API errors when loading topics
+ok 11 - surfaces API errors when loading topics
   ---
-  duration_ms: 0.302
+  duration_ms: 0.1719
   type: 'test'
   ...
 # Subtest: sends the new topic to the update API and returns the saved feedback
-ok 10 - sends the new topic to the update API and returns the saved feedback
+ok 12 - sends the new topic to the update API and returns the saved feedback
   ---
-  duration_ms: 0.4136
+  duration_ms: 0.3067
   type: 'test'
   ...
 # Subtest: explains a 404 error when updating a topic
-ok 11 - explains a 404 error when updating a topic
+ok 13 - explains a 404 error when updating a topic
   ---
-  duration_ms: 0.3467
+  duration_ms: 0.1626
   type: 'test'
   ...
 # Subtest: explains a 422 error when updating a topic
-ok 12 - explains a 422 error when updating a topic
+ok 14 - explains a 422 error when updating a topic
   ---
-  duration_ms: 0.1488
+  duration_ms: 0.085
   type: 'test'
   ...
 # Subtest: explains a 500 error when updating a topic
-ok 13 - explains a 500 error when updating a topic
+ok 15 - explains a 500 error when updating a topic
   ---
-  duration_ms: 0.0695
+  duration_ms: 0.0732
   type: 'test'
   ...
 # Subtest: explains a network failure when updating a topic
-ok 14 - explains a network failure when updating a topic
+ok 16 - explains a network failure when updating a topic
   ---
-  duration_ms: 0.1839
+  duration_ms: 0.2085
   type: 'test'
   ...
 # Subtest: nhãn high có chữ và lớp màu tương ứng
-ok 15 - nhãn high có chữ và lớp màu tương ứng
+ok 17 - nhãn high có chữ và lớp màu tương ứng
   ---
-  duration_ms: 214.7842
+  duration_ms: 195.4937
   type: 'test'
   ...
 # Subtest: nhãn medium có chữ và lớp màu tương ứng
-ok 16 - nhãn medium có chữ và lớp màu tương ứng
+ok 18 - nhãn medium có chữ và lớp màu tương ứng
   ---
-  duration_ms: 0.4294
+  duration_ms: 0.3734
   type: 'test'
   ...
 # Subtest: nhãn low có chữ và lớp màu tương ứng
-ok 17 - nhãn low có chữ và lớp màu tương ứng
+ok 19 - nhãn low có chữ và lớp màu tương ứng
   ---
-  duration_ms: 0.4857
+  duration_ms: 0.3086
   type: 'test'
   ...
 # Subtest: nhãn dự phòng cho priority=undefined
-ok 18 - nhãn dự phòng cho priority=undefined
+ok 20 - nhãn dự phòng cho priority=undefined
   ---
-  duration_ms: 0.4133
+  duration_ms: 0.3447
   type: 'test'
   ...
 # Subtest: nhãn dự phòng cho priority=null
-ok 19 - nhãn dự phòng cho priority=null
+ok 21 - nhãn dự phòng cho priority=null
   ---
-  duration_ms: 0.7606
+  duration_ms: 0.6888
   type: 'test'
   ...
 # Subtest: nhãn dự phòng cho priority=
-ok 20 - nhãn dự phòng cho priority=
+ok 22 - nhãn dự phòng cho priority=
   ---
-  duration_ms: 0.3362
+  duration_ms: 0.3215
   type: 'test'
   ...
 # Subtest: nhãn dự phòng cho priority=urgent
-ok 21 - nhãn dự phòng cho priority=urgent
+ok 23 - nhãn dự phòng cho priority=urgent
   ---
-  duration_ms: 0.3164
+  duration_ms: 0.2311
   type: 'test'
   ...
 # Subtest: nhãn dự phòng cho priority=toString
-ok 22 - nhãn dự phòng cho priority=toString
+ok 24 - nhãn dự phòng cho priority=toString
   ---
-  duration_ms: 0.3643
+  duration_ms: 0.2871
   type: 'test'
   ...
 # Subtest: thẻ góp ý giữ thứ tự và vẫn cho sửa chủ đề
-ok 23 - thẻ góp ý giữ thứ tự và vẫn cho sửa chủ đề
+ok 25 - thẻ góp ý giữ thứ tự và vẫn cho sửa chủ đề
   ---
-  duration_ms: 4.2739
+  duration_ms: 4.2035
   type: 'test'
   ...
 # Subtest: trạng thái danh sách: {"isLoading":true}
-ok 24 - trạng thái danh sách: {"isLoading":true}
+ok 26 - trạng thái danh sách: {"isLoading":true}
   ---
-  duration_ms: 0.452
+  duration_ms: 0.4191
   type: 'test'
   ...
 # Subtest: trạng thái danh sách: {"error":"Không tải được"}
-ok 25 - trạng thái danh sách: {"error":"Không tải được"}
+ok 27 - trạng thái danh sách: {"error":"Không tải được"}
   ---
-  duration_ms: 0.2342
+  duration_ms: 0.1518
   type: 'test'
   ...
 # Subtest: trạng thái danh sách: {"items":[],"emptyMessage":"Chưa có góp ý"}
-ok 26 - trạng thái danh sách: {"items":[],"emptyMessage":"Chưa có góp ý"}
+ok 28 - trạng thái danh sách: {"items":[],"emptyMessage":"Chưa có góp ý"}
   ---
-  duration_ms: 0.1823
+  duration_ms: 0.1159
   type: 'test'
   ...
 # Subtest: bộ chọn phản ánh chế độ newest
-ok 27 - bộ chọn phản ánh chế độ newest
+ok 29 - bộ chọn phản ánh chế độ newest
   ---
-  duration_ms: 0.612
+  duration_ms: 0.4821
   type: 'test'
   ...
 # Subtest: bộ chọn phản ánh chế độ priority
-ok 28 - bộ chọn phản ánh chế độ priority
+ok 30 - bộ chọn phản ánh chế độ priority
   ---
-  duration_ms: 0.2916
+  duration_ms: 0.1996
   type: 'test'
   ...
-1..28
-# tests 28
+# Subtest: bộ chọn phản ánh chế độ priority_asc
+ok 31 - bộ chọn phản ánh chế độ priority_asc
+  ---
+  duration_ms: 0.1795
+  type: 'test'
+  ...
+1..31
+# tests 31
 # suites 0
-# pass 28
+# pass 31
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 679.6745
+# duration_ms 663.0189

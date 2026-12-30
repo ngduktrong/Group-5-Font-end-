@@ -35,7 +35,7 @@ export async function listTopics({ signal } = {}) {
 export async function listFeedbacks(topic = '', { signal, sort = 'newest' } = {}) {
   const params = new URLSearchParams()
   if (topic) params.set('topic', topic)
-  if (sort === 'priority') params.set('sort', sort)
+  if (sort === 'priority' || sort === 'priority_asc') params.set('sort', sort)
   const endpoint = topic ? '/api/v1/feedbacks/by-topic' : '/api/v1/feedbacks'
   const query = params.toString()
   const path = query ? `${endpoint}?${query}` : endpoint

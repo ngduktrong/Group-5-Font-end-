@@ -72,7 +72,7 @@ for (const props of [{ isLoading: true }, { error: 'Không tải được' }, { 
 }
 
 // ## Bộ chọn có nhãn truy cập được và phản ánh đúng lựa chọn đang dùng.
-for (const value of ['newest', 'priority']) {
+for (const value of ['newest', 'priority', 'priority_asc']) {
   test(`bộ chọn phản ánh chế độ ${value}`, () => {
     const html = renderToStaticMarkup(React.createElement(FeedbackSort, { value, onChange: () => {} }))
     assert.ok(html.includes('Sắp xếp theo'))

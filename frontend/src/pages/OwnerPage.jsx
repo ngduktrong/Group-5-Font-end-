@@ -5,6 +5,7 @@ import PageBanner from '../components/PageBanner'
 import TopicIcon from '../components/TopicIcon'
 import { listFeedbacks, listTopics } from '../services/feedbackService'
 import { countByTopic } from '../utils/countByTopic'
+import { getFeedbackSortHint } from '../utils/feedbackSort'
 import { formatDateTime } from '../utils/formatDate'
 import { topicStyle } from '../utils/topicColor'
 
@@ -196,7 +197,7 @@ export default function OwnerPage() {
           <div className="panel-heading">
             <div>
               <h2 id="owner-feedback-title">{selectedTopic || 'Tất cả góp ý'}</h2>
-              <p aria-live="polite">{!isLoadingFeedbacks && !feedbacksError && visibleCount > 0 && `${visibleCount} góp ý, ${sort === 'priority' ? 'high → medium → low; cùng mức thì mới nhất trước' : 'mới nhất ở trên'}.`}</p>
+              <p aria-live="polite">{!isLoadingFeedbacks && !feedbacksError && visibleCount > 0 && `${visibleCount} góp ý, ${getFeedbackSortHint(sort)}.`}</p>
             </div>
             <button className="clear-filter-button" type="button" onClick={() => selectTopic('')} disabled={!selectedTopic}>
               Xem tất cả

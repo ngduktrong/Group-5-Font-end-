@@ -5,6 +5,7 @@ import PageBanner from '../components/PageBanner'
 import TopicIcon from '../components/TopicIcon'
 import { listFeedbacks, listTopics } from '../services/feedbackService'
 import { countByTopic } from '../utils/countByTopic'
+import { getFeedbackSortHint } from '../utils/feedbackSort'
 
 const PAGE_SIZE = 20
 
@@ -164,7 +165,7 @@ export default function ManagementPage() {
             <h2 id="management-feedback-title">{selectedTopic || 'Tất cả góp ý'}</h2>
             <p aria-live="polite">
               {!isLoading && !error && feedbackCount > 0 &&
-                `Đang hiện ${Math.min(visibleCount, feedbackCount)}/${feedbackCount}, ${sort === 'priority' ? 'high → medium → low; cùng mức thì mới nhất trước' : 'mới nhất ở trên'}`}
+                `Đang hiện ${Math.min(visibleCount, feedbackCount)}/${feedbackCount}, ${getFeedbackSortHint(sort)}`}
             </p>
           </div>
           <FeedbackSort value={sort} onChange={changeSort} />

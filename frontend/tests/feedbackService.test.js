@@ -56,24 +56,26 @@ test('preserves the empty filtered result and zero count from the API', async ()
 })
 
 // ## Kiểm tra sắp xếp qua API cho cả danh sách đầy đủ và chủ đề có dấu hoặc ký tự đặc biệt.
-for (const topic of ['', 'Cơ sở vật chất & lịch học']) {
-  test(`requests priority order and preserves API order for topic ${topic || 'all'}`, async () => {
-    const items = [{ id: 8, priority: 'high' }, { id: 3, priority: 'medium' }, { id: 9, priority: 'low' }]
-    const controller = new AbortController()
-    let requestUrl
-    let requestSignal
-    globalThis.fetch = async (url, options) => {
-      requestUrl = new URL(url, 'http://frontend.test')
-      requestSignal = options.signal
-      return { ok: true, json: async () => topic ? { items, count: 3 } : items }
-    }
+for (const sort of ['priority', 'priority_asc']) {
+  for (const topic of ['', 'Cơ sở vật chất & lịch học']) {
+    test(`requests ${sort} order and preserves API order for topic ${topic || 'all'}`, async () => {
+      const items = [{ id: 8, priority: 'high' }, { id: 3, priority: 'medium' }, { id: 9, priority: 'low' }]
+      const controller = new AbortController()
+      let requestUrl
+      let requestSignal
+      globalThis.fetch = async (url, options) => {
+        requestUrl = new URL(url, 'http://frontend.test')
+        requestSignal = options.signal
+        return { ok: true, json: async () => topic ? { items, count: 3 } : items }
+      }
 
-    assert.deepEqual(await listFeedbacks(topic, { sort: 'priority', signal: controller.signal }), { items, count: 3 })
-    assert.equal(requestUrl.pathname, topic ? '/api/v1/feedbacks/by-topic' : '/api/v1/feedbacks')
-    assert.equal(requestUrl.searchParams.get('sort'), 'priority')
-    assert.equal(requestUrl.searchParams.get('topic'), topic || null)
-    assert.equal(requestSignal, controller.signal)
-  })
+      assert.deepEqual(await listFeedbacks(topic, { sort, signal: controller.signal }), { items, count: 3 })
+      assert.equal(requestUrl.pathname, topic ? '/api/v1/feedbacks/by-topic' : '/api/v1/feedbacks')
+      assert.equal(requestUrl.searchParams.get('sort'), sort)
+      assert.equal(requestUrl.searchParams.get('topic'), topic || null)
+      assert.equal(requestSignal, controller.signal)
+    })
+  }
 }
 
 // ## Kiểm tra chuyển lại thứ tự thời gian vẫn giữ chủ đề và kết quả rỗng hợp lệ.

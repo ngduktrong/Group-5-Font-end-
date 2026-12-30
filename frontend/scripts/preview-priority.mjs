@@ -24,8 +24,16 @@ function serveFixtures(req, res) {
     const topic = url.searchParams.get('topic')
     const sorted = items.filter(item => !topic || item.topic === topic)
     const ranks = { high: 0, medium: 1, low: 2 }
-    sorted.sort((a, b) => (url.searchParams.get('sort') === 'priority'
-      ? (ranks[a.priority] ?? 3) - (ranks[b.priority] ?? 3) : 0) || b.id - a.id)
+    const sort = url.searchParams.get('sort')
+    // Giá trị thiếu luôn ở cuối, kể cả khi đảo chiều ưu tiên.
+    sorted.sort((a, b) => {
+      if (sort !== 'priority' && sort !== 'priority_asc') return b.id - a.id
+      if (a.priority === undefined || b.priority === undefined) {
+        return Number(a.priority === undefined) - Number(b.priority === undefined) || b.id - a.id
+      }
+      const direction = sort === 'priority_asc' ? -1 : 1
+      return direction * (ranks[a.priority] - ranks[b.priority]) || b.id - a.id
+    })
     payload = topic ? { items: sorted, count: sorted.length } : sorted
     console.log(`GET ${url.pathname} topic=${topic || 'all'} sort=${url.searchParams.get('sort') || 'newest'}`)
   } else {
@@ -38,6 +46,7 @@ function serveFixtures(req, res) {
 
 // ## Khởi chạy preview trên localhost, ghi đè URL API để không gọi nhầm môi trường thật.
 async function main() {
+  const realApi = process.argv.includes('--real-api')
   process.env.VITE_API_BASE_URL = ''
   process.env.VITE_API_URL = ''
   const server = await createServer({
@@ -46,12 +55,15 @@ async function main() {
     plugins: [react(), {
       name: 'priority-test-fixtures',
       // ## Gắn API giả trước các middleware khác, không chuyển tiếp sang backend thật.
-      configureServer(vite) { vite.middlewares.use('/api/v1', serveFixtures) },
+      configureServer(vite) { if (!realApi) vite.middlewares.use('/api/v1', serveFixtures) },
     }],
-    server: { host: '127.0.0.1', port: 5179, strictPort: true },
+    server: {
+      host: '127.0.0.1', port: 5179, strictPort: true,
+      proxy: realApi ? { '/api/v1': 'http://127.0.0.1:8009' } : undefined,
+    },
   })
   await server.listen()
-  console.log('Preview dữ liệu giả: http://127.0.0.1:5179/management và /owner. Dừng bằng Ctrl+C.')
+  console.log(`Preview ${realApi ? 'API thật với DB test tại cổng 8009' : 'API giả'}: http://127.0.0.1:5179/management và /owner. Dừng bằng Ctrl+C.`)
 }
 
 await main()
