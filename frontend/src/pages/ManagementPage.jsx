@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import FeedbackList from '../components/FeedbackList'
+import FeedbackSort from '../components/FeedbackSort'
 import PageBanner from '../components/PageBanner'
 import TopicIcon from '../components/TopicIcon'
 import { listFeedbacks, listTopics } from '../services/feedbackService'
@@ -11,10 +12,12 @@ function readTopic() {
   return new URLSearchParams(window.location.search).get('topic') || ''
 }
 
+// ## Quản lý góp ý, kết hợp lọc chủ đề với sắp xếp và cập nhật chủ đề trên danh sách.
 export default function ManagementPage() {
   const [topics, setTopics] = useState([])
   const [topicsError, setTopicsError] = useState('')
   const [selectedTopic, setSelectedTopic] = useState(readTopic)
+  const [sort, setSort] = useState('newest')
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
   const [feedbacks, setFeedbacks] = useState([])
   const [feedbackCount, setFeedbackCount] = useState(0)
@@ -27,12 +30,20 @@ export default function ManagementPage() {
     setToast({ type, message, id: Date.now() })
   }
 
+  // ## Đổi chủ đề và đặt lại số thẻ hiển thị, giữ nguyên lựa chọn sắp xếp.
   function changeTopic(topic) {
     const url = new URL(window.location.href)
     if (topic) url.searchParams.set('topic', topic)
     else url.searchParams.delete('topic')
     window.history.replaceState({}, '', url)
     setSelectedTopic(topic)
+    setVisibleCount(PAGE_SIZE)
+  }
+
+  // ## Đổi thứ tự sắp xếp và quay về trang đầu trước khi tải lại dữ liệu từ API.
+  function changeSort(value) {
+    setIsLoading(true)
+    setSort(value)
     setVisibleCount(PAGE_SIZE)
   }
 
@@ -85,8 +96,9 @@ export default function ManagementPage() {
     setIsLoading(true)
     setError('')
 
-    listFeedbacks(selectedTopic, { signal: controller.signal })
+    listFeedbacks(selectedTopic, { signal: controller.signal, sort })
       .then((result) => {
+        if (controller.signal.aborted) return
         setFeedbacks(result.items)
         setFeedbackCount(result.count)
         if (!selectedTopic) setTopicTotals({ all: result.count, byTopic: countByTopic(result.items) })
@@ -99,7 +111,7 @@ export default function ManagementPage() {
       })
 
     return () => controller.abort()
-  }, [selectedTopic])
+  }, [selectedTopic, sort])
 
   // Mở thẳng một chủ đề từ đường dẫn thì tải thêm danh sách đầy đủ để có số lượng từng chủ đề.
   useEffect(() => {
@@ -152,9 +164,10 @@ export default function ManagementPage() {
             <h2 id="management-feedback-title">{selectedTopic || 'Tất cả góp ý'}</h2>
             <p aria-live="polite">
               {!isLoading && !error && feedbackCount > 0 &&
-                `Đang hiện ${Math.min(visibleCount, feedbackCount)}/${feedbackCount}, mới nhất ở trên`}
+                `Đang hiện ${Math.min(visibleCount, feedbackCount)}/${feedbackCount}, ${sort === 'priority' ? 'high → medium → low; cùng mức thì mới nhất trước' : 'mới nhất ở trên'}`}
             </p>
           </div>
+          <FeedbackSort value={sort} onChange={changeSort} />
           {toast && (
             <div
               className={`topic-toast ${toast.type === 'error' ? 'is-error' : 'is-success'}`}

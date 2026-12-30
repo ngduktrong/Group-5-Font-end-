@@ -102,6 +102,8 @@ button:disabled { cursor: not-allowed; }
 /* Danh sách góp ý */
 .panel-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 2rem; min-height: 44px; }
 .panel-heading p, .topic-overview > p { color: var(--muted); }
+.feedback-sort { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin-top: .75rem; font-size: .875rem; }
+.feedback-sort select { min-height: 44px; max-width: 100%; padding: .5rem .75rem; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); cursor: pointer; }
 .feedback-list-items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; padding: 0; list-style: none; }
 .feedback-card { display: flex; flex-direction: column; justify-content: space-between; gap: .9rem; padding: 1.1rem 1.25rem; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); content-visibility: auto; contain-intrinsic-size: auto 130px; }
 .feedback-content { overflow-wrap: anywhere; white-space: pre-wrap; }

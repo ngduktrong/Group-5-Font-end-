@@ -31,10 +31,14 @@ export async function listTopics({ signal } = {}) {
   return topics
 }
 
-export async function listFeedbacks(topic = '', { signal } = {}) {
-  const path = topic
-    ? `/api/v1/feedbacks/by-topic?${new URLSearchParams({ topic })}`
-    : '/api/v1/feedbacks'
+// ## Tải góp ý theo chủ đề và thứ tự đã chọn, giữ nguyên thứ tự do API trả về.
+export async function listFeedbacks(topic = '', { signal, sort = 'newest' } = {}) {
+  const params = new URLSearchParams()
+  if (topic) params.set('topic', topic)
+  if (sort === 'priority') params.set('sort', sort)
+  const endpoint = topic ? '/api/v1/feedbacks/by-topic' : '/api/v1/feedbacks'
+  const query = params.toString()
+  const path = query ? `${endpoint}?${query}` : endpoint
   const payload = await getJson(
     path,
     signal,

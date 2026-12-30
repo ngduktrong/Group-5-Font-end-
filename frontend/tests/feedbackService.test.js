@@ -55,6 +55,48 @@ test('preserves the empty filtered result and zero count from the API', async ()
   assert.deepEqual(await listFeedbacks('Không có góp ý'), { items: [], count: 0 })
 })
 
+// ## Kiểm tra sắp xếp qua API cho cả danh sách đầy đủ và chủ đề có dấu hoặc ký tự đặc biệt.
+for (const topic of ['', 'Cơ sở vật chất & lịch học']) {
+  test(`requests priority order and preserves API order for topic ${topic || 'all'}`, async () => {
+    const items = [{ id: 8, priority: 'high' }, { id: 3, priority: 'medium' }, { id: 9, priority: 'low' }]
+    const controller = new AbortController()
+    let requestUrl
+    let requestSignal
+    globalThis.fetch = async (url, options) => {
+      requestUrl = new URL(url, 'http://frontend.test')
+      requestSignal = options.signal
+      return { ok: true, json: async () => topic ? { items, count: 3 } : items }
+    }
+
+    assert.deepEqual(await listFeedbacks(topic, { sort: 'priority', signal: controller.signal }), { items, count: 3 })
+    assert.equal(requestUrl.pathname, topic ? '/api/v1/feedbacks/by-topic' : '/api/v1/feedbacks')
+    assert.equal(requestUrl.searchParams.get('sort'), 'priority')
+    assert.equal(requestUrl.searchParams.get('topic'), topic || null)
+    assert.equal(requestSignal, controller.signal)
+  })
+}
+
+// ## Kiểm tra chuyển lại thứ tự thời gian vẫn giữ chủ đề và kết quả rỗng hợp lệ.
+test('switches from priority back to newest while keeping the selected topic', async () => {
+  const requests = []
+  globalThis.fetch = async (url) => {
+    requests.push(new URL(url, 'http://frontend.test'))
+    return { ok: true, json: async () => ({ items: [], count: 0 }) }
+  }
+
+  await listFeedbacks('Mentor', { sort: 'priority' })
+  assert.deepEqual(await listFeedbacks('Mentor', { sort: 'newest' }), { items: [], count: 0 })
+  assert.equal(requests[0].searchParams.get('sort'), 'priority')
+  assert.equal(requests[1].searchParams.get('sort'), null)
+  assert.equal(requests[1].searchParams.get('topic'), 'Mentor')
+})
+
+// ## Giữ nguyên thông báo lỗi API khi máy chủ chưa hỗ trợ cách sắp xếp đã chọn.
+test('surfaces API errors when requesting priority order', async () => {
+  globalThis.fetch = async () => ({ ok: false, json: async () => ({ detail: 'Sort unavailable' }) })
+  await assert.rejects(listFeedbacks('', { sort: 'priority' }), { message: 'Sort unavailable' })
+})
+
 test('surfaces API errors when loading topics', async () => {
   globalThis.fetch = async () => ({
     ok: false,
