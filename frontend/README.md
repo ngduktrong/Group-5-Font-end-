@@ -10,6 +10,21 @@ Frontend React/Vite này chạy riêng và gọi backend qua HTTP API. Backend p
 
 Mở trang Owner trực tiếp tại `http://localhost:5173/owner`. Các giao diện còn lại nằm tại `/management` và `/intern`; trang gốc `/` là bộ chọn. Đăng nhập và phân quyền phía máy chủ hiện chưa được cài đặt, nên các đường dẫn này chỉ chọn giao diện.
 
+## Mức ưu tiên trên thẻ góp ý (SCRUM-102)
+
+Danh sách ở `/management` và `/owner` hiển thị mức ưu tiên do API trả về:
+`high` → **Ưu tiên: Cao** (đỏ), `medium` → **Ưu tiên: Trung bình** (vàng),
+`low` → **Ưu tiên: Thấp** (xanh). Nhãn luôn có chữ để không phụ thuộc vào màu.
+Nếu `priority` bị thiếu hoặc không hợp lệ, thẻ hiển thị **Ưu tiên: Chưa xác định**
+với màu trung tính. Frontend không tự suy đoán mức ưu tiên từ nội dung.
+
+Nhãn dùng chung cho danh sách đầy đủ và danh sách lọc theo chủ đề; không thay đổi
+thứ tự góp ý. Chức năng sắp xếp thuộc SCRUM-103.
+
+Kiểm tra bằng `npm test` và `npm run build` trong thư mục `frontend`. Khi kiểm tra
+giao diện, dùng dữ liệu có đủ ba mức ưu tiên và một góp ý thiếu `priority`, mở
+cả `/management` và `/owner`, lọc theo chủ đề và kiểm tra trên màn hình hẹp.
+
 ## Yêu cầu
 
 - Node.js 20.19+ hoặc 22.12+ (theo yêu cầu Vite 7)
