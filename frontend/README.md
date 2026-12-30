@@ -10,18 +10,20 @@ Frontend React/Vite này chạy riêng và gọi backend qua HTTP API. Backend p
 
 Mở trang Owner trực tiếp tại `http://localhost:5173/owner`. Các giao diện còn lại nằm tại `/management` và `/intern`; trang gốc `/` là bộ chọn. Đăng nhập và phân quyền phía máy chủ hiện chưa được cài đặt, nên các đường dẫn này chỉ chọn giao diện.
 
-## Sắp xếp danh sách (SCRUM-103)
+## Mức ưu tiên trên thẻ góp ý (SCRUM-102)
 
-Ở `/management` và `/owner`, chọn **Mới nhất** (mặc định) hoặc **Mức ưu tiên**.
-Chế độ mức ưu tiên gửi `sort=priority` tới API: `high` → `medium` → `low`,
-cùng mức thì góp ý mới nhất trước. Frontend giữ nguyên thứ tự API trả về.
-Backend cần hỗ trợ tham số này ở cả `/api/v1/feedbacks` và
-`/api/v1/feedbacks/by-topic` (SCRUM-101).
+Danh sách ở `/management` và `/owner` hiển thị mức ưu tiên do API trả về:
+**high** (đỏ), **medium** (vàng), **low** (xanh), không có tiền tố “Ưu tiên:”.
+Nhãn luôn có chữ để không phụ thuộc vào màu.
+Nếu `priority` bị thiếu hoặc không hợp lệ, thẻ hiển thị **Chưa xác định**
+với màu trung tính. Frontend không tự suy đoán mức ưu tiên từ nội dung.
 
-Khi đổi chủ đề, lựa chọn sắp xếp được giữ nguyên; ở trang quản lý, đổi cách sắp
-xếp sẽ đặt lại số thẻ hiển thị về 20. Trang Owner giữ lựa chọn này khi tự làm mới.
-Chọn lại **Mới nhất** để trở về thứ tự thời gian. Lựa chọn trở về mặc định khi
-tải lại trang. Nhãn mức ưu tiên trên thẻ được triển khai riêng ở SCRUM-102.
+Nhãn dùng chung cho danh sách đầy đủ và danh sách lọc theo chủ đề; không thay đổi
+thứ tự góp ý. Chức năng sắp xếp thuộc SCRUM-103.
+
+Kiểm tra bằng `npm test` và `npm run build` trong thư mục `frontend`. Khi kiểm tra
+giao diện, dùng dữ liệu có đủ ba mức ưu tiên và một góp ý thiếu `priority`, mở
+cả `/management` và `/owner`, lọc theo chủ đề và kiểm tra trên màn hình hẹp.
 
 ## Yêu cầu
 

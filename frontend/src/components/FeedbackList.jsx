@@ -1,7 +1,9 @@
 import { formatDateTime } from '../utils/formatDate'
 import TopicEditor from './TopicEditor'
 import TopicTag from './TopicTag'
+import PriorityBadge from './PriorityBadge'
 
+// ## Hiển thị danh sách góp ý kèm chủ đề, mức ưu tiên và trạng thái tải hoặc lỗi.
 export default function FeedbackList({
   items,
   isLoading,
@@ -19,6 +21,9 @@ export default function FeedbackList({
     <ul className="feedback-list-items">
       {items.map((feedback) => (
         <li className="feedback-card" key={feedback.id}>
+          <div className="feedback-card-priority">
+            <PriorityBadge priority={feedback.priority} />
+          </div>
           <p className="feedback-content">{feedback.content}</p>
           <div className="feedback-meta">
             {onTopicSaved && topics.length > 0 ? (
