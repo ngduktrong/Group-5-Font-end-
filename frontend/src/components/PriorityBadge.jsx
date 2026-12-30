@@ -1,7 +1,7 @@
 const PRIORITY_LABELS = {
-  high: 'Cao',
-  medium: 'Trung bình',
-  low: 'Thấp',
+  high: 'high',
+  medium: 'medium',
+  low: 'low',
 }
 
 export default function PriorityBadge({ priority }) {
@@ -9,7 +9,7 @@ export default function PriorityBadge({ priority }) {
 
   return (
     <span className={`feedback-priority feedback-priority--${level}`}>
-      Ưu tiên: {PRIORITY_LABELS[level] || 'Chưa xác định'}
+      {PRIORITY_LABELS[level] || 'Chưa xác định'}
     </span>
   )
 }
