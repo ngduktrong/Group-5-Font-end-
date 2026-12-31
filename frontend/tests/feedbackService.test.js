@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { afterEach, test } from 'node:test'
-import { listFeedbacks, listTopics, updateFeedbackTopic } from '../src/services/feedbackService.js'
+import { listFeedbacks, listTopics, submitInternFeedback, updateFeedbackTopic } from '../src/services/feedbackService.js'
+import { countAutoClassified } from '../src/utils/topicSource.js'
 
 const originalFetch = globalThis.fetch
 
@@ -139,4 +140,29 @@ test('explains a network failure when updating a topic', async () => {
     throw new TypeError('Failed to fetch')
   }
   await assert.rejects(updateFeedbackTopic(5, 'Mentor'), { message: /Không kết nối được/ })
+})
+
+for (const [name, call] of [
+  ['loading topics', () => listTopics()],
+  ['loading feedback', () => listFeedbacks()],
+  ['sending feedback', () => submitInternFeedback({ content: 'Phòng lab hơi nóng' })],
+]) {
+  test(`explains a network failure when ${name}`, async () => {
+    globalThis.fetch = async () => {
+      throw new TypeError('Failed to fetch')
+    }
+    await assert.rejects(call(), { message: /Không kết nối được/ })
+  })
+}
+
+test('keeps AbortError so pages can ignore cancelled requests', async () => {
+  globalThis.fetch = async () => {
+    throw new DOMException('Aborted', 'AbortError')
+  }
+  await assert.rejects(listFeedbacks(), { name: 'AbortError' })
+})
+
+test('counts topics assigned by the LLM, keywords or the old classifier', () => {
+  const sources = ['llm', 'keyword', 'classified', 'manual', null]
+  assert.equal(countAutoClassified(sources.map((topic_source) => ({ topic_source }))), 3)
 })
