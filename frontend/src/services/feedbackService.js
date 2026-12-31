@@ -1,8 +1,18 @@
 const API_BASE_URL =
   (import.meta.env?.VITE_API_BASE_URL ?? import.meta.env?.VITE_API_URL ?? '').replace(/\/+$/, '')
 
+// Mất mạng thì trình duyệt báo lỗi tiếng Anh, nên đổi sang câu dễ hiểu. Lỗi do huỷ yêu cầu thì giữ nguyên.
+async function request(path, options) {
+  try {
+    return await fetch(`${API_BASE_URL}${path}`, options)
+  } catch (error) {
+    if (error.name === 'AbortError') throw error
+    throw new Error('Không kết nối được máy chủ. Vui lòng thử lại.')
+  }
+}
+
 async function getJson(path, signal, fallbackMessage) {
-  const response = await fetch(`${API_BASE_URL}${path}`, { signal })
+  const response = await request(path, { signal })
   if (!response.ok) {
     let message = fallbackMessage
     try {
@@ -68,7 +78,7 @@ export async function submitFeedback(feedback) {
     throw new Error('Góp ý phải có từ 10 đến 1.000 ký tự.')
   }
 
-  const response = await fetch(`${API_BASE_URL}/api/v1/feedbacks`, {
+  const response = await request('/api/v1/feedbacks', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -97,7 +107,7 @@ export async function submitInternFeedback(feedback) {
     throw new Error('Góp ý phải có từ 10 đến 1.000 ký tự.')
   }
 
-  const response = await fetch(`${API_BASE_URL}/api/v1/feedbacks/intern`, {
+  const response = await request('/api/v1/feedbacks/intern', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -121,18 +131,13 @@ export async function submitInternFeedback(feedback) {
 }
 
 export async function updateFeedbackTopic(feedbackId, topic) {
-  let response
-  try {
-    response = await fetch(`${API_BASE_URL}/api/v1/feedbacks/${feedbackId}/topic`, {
-      method: 'PATCH',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({ topic }),
-    })
-  } catch {
-    throw new Error('Không kết nối được máy chủ. Vui lòng thử lại.')
-  }
+  const response = await request(`/api/v1/feedbacks/${feedbackId}/topic`, {
+    method: 'PATCH',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ topic }),
+  })
 
   if (response.status === 404) {
     throw new Error('Không tìm thấy góp ý này. Vui lòng tải lại trang.')

@@ -27,12 +27,12 @@ before(async () => {
 // ## Đóng bộ theo dõi file để tiến trình kiểm thử kết thúc sạch sẽ.
 after(async () => { await server?.close() })
 
-// ## Ba mức phải có chữ tiếng Anh và lớp màu riêng, không có tiền tố ưu tiên.
-for (const priority of ['high', 'medium', 'low']) {
+// ## Ba mức phải có chữ tiếng Việt và lớp màu riêng, không có tiền tố ưu tiên.
+for (const [priority, label] of [['high', 'Cao'], ['medium', 'Trung bình'], ['low', 'Thấp']]) {
   test(`nhãn ${priority} có chữ và lớp màu tương ứng`, () => {
     const html = renderToStaticMarkup(React.createElement(PriorityBadge, { priority }))
     assert.match(html, new RegExp(`feedback-priority--${priority}`))
-    assert.ok(html.endsWith(`>${priority}</span>`))
+    assert.ok(html.endsWith(`>${label}</span>`))
     assert.ok(!html.includes('Ưu tiên:'))
   })
 }

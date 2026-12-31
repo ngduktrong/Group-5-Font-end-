@@ -13,7 +13,8 @@ Mở trang Owner trực tiếp tại `http://localhost:5173/owner`. Các giao di
 ## Mức ưu tiên trên thẻ góp ý (SCRUM-102)
 
 Danh sách ở `/management` và `/owner` hiển thị mức ưu tiên do API trả về:
-**high** (đỏ), **medium** (vàng), **low** (xanh), không có tiền tố “Ưu tiên:”.
+**Cao** (chấm đỏ), **Trung bình** (chấm vàng), **Thấp** (chấm xám), không có tiền tố “Ưu tiên:”.
+API vẫn dùng giá trị `high`, `medium`, `low`.
 Nhãn luôn có chữ để không phụ thuộc vào màu.
 Nếu `priority` bị thiếu hoặc không hợp lệ, thẻ hiển thị **Chưa xác định**
 với màu trung tính. Frontend không tự suy đoán mức ưu tiên từ nội dung.

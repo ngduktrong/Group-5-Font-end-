@@ -114,15 +114,16 @@ export default function ManagementPage() {
     return () => controller.abort()
   }, [selectedTopic, sort])
 
-  // Mở thẳng một chủ đề từ đường dẫn thì tải thêm danh sách đầy đủ để có số lượng từng chủ đề.
+  // Đang lọc mà chưa có số lượng từng chủ đề thì tải thêm danh sách đầy đủ để đếm.
+  const needsTotals = Boolean(selectedTopic) && !topicTotals
   useEffect(() => {
-    if (!readTopic()) return undefined
+    if (!needsTotals) return undefined
     const controller = new AbortController()
     listFeedbacks('', { signal: controller.signal })
       .then((result) => setTopicTotals({ all: result.count, byTopic: countByTopic(result.items) }))
       .catch(() => {}) // Thiếu số lượng thì vẫn lọc được bình thường.
     return () => controller.abort()
-  }, [])
+  }, [needsTotals])
 
   const [topTopic, topCount] = [...(topicTotals?.byTopic || [])]
     .filter(([name]) => name && name !== 'Khác')
@@ -162,13 +163,15 @@ export default function ManagementPage() {
 
         <section className="management-list" aria-labelledby="management-feedback-title">
           <div className="panel-heading">
-            <h2 id="management-feedback-title">{selectedTopic || 'Tất cả góp ý'}</h2>
-            <p aria-live="polite">
-              {!isLoading && !error && feedbackCount > 0 &&
-                `Đang hiện ${Math.min(visibleCount, feedbackCount)}/${feedbackCount}, ${getFeedbackSortHint(sort)}`}
-            </p>
+            <div>
+              <h2 id="management-feedback-title">{selectedTopic || 'Tất cả góp ý'}</h2>
+              <p aria-live="polite">
+                {!isLoading && !error && feedbackCount > 0 &&
+                  `Đang hiện ${Math.min(visibleCount, feedbackCount)}/${feedbackCount}, ${getFeedbackSortHint(sort)}`}
+              </p>
+            </div>
+            <FeedbackSort value={sort} onChange={changeSort} />
           </div>
-          <FeedbackSort value={sort} onChange={changeSort} />
           {toast && (
             <div
               className={`topic-toast ${toast.type === 'error' ? 'is-error' : 'is-success'}`}

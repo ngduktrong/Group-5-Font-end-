@@ -8,6 +8,7 @@ import { countByTopic } from '../utils/countByTopic'
 import { getFeedbackSortHint } from '../utils/feedbackSort'
 import { formatDateTime } from '../utils/formatDate'
 import { topicStyle } from '../utils/topicColor'
+import { countAutoClassified } from '../utils/topicSource'
 
 // ## Hiển thị tổng quan và danh sách góp ý theo chủ đề, thứ tự sắp xếp đã chọn.
 export default function OwnerPage() {
@@ -81,10 +82,7 @@ export default function OwnerPage() {
     return () => controller.abort()
   }, [selectedTopic, refreshKey, sort])
 
-  const classifiedCount = useMemo(
-    () => allFeedbacks.filter((feedback) => feedback.topic_source === 'classified').length,
-    [allFeedbacks],
-  )
+  const classifiedCount = useMemo(() => countAutoClassified(allFeedbacks), [allFeedbacks])
 
   const topicCounts = useMemo(() => countByTopic(allFeedbacks), [allFeedbacks])
   // Thanh dài nhất là chủ đề nhiều góp ý nhất, để dễ so sánh các chủ đề với nhau.
@@ -199,11 +197,13 @@ export default function OwnerPage() {
               <h2 id="owner-feedback-title">{selectedTopic || 'Tất cả góp ý'}</h2>
               <p aria-live="polite">{!isLoadingFeedbacks && !feedbacksError && visibleCount > 0 && `${visibleCount} góp ý, ${getFeedbackSortHint(sort)}.`}</p>
             </div>
-            <button className="clear-filter-button" type="button" onClick={() => selectTopic('')} disabled={!selectedTopic}>
-              Xem tất cả
-            </button>
+            <div className="panel-actions">
+              <button className="clear-filter-button" type="button" onClick={() => selectTopic('')} disabled={!selectedTopic}>
+                Xem tất cả
+              </button>
+              <FeedbackSort value={sort} onChange={changeSort} />
+            </div>
           </div>
-          <FeedbackSort value={sort} onChange={changeSort} />
           <FeedbackList
             items={visibleFeedbacks}
             isLoading={isLoadingFeedbacks}
