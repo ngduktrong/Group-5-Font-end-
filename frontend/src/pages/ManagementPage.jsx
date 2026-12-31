@@ -163,13 +163,15 @@ export default function ManagementPage() {
 
         <section className="management-list" aria-labelledby="management-feedback-title">
           <div className="panel-heading">
-            <h2 id="management-feedback-title">{selectedTopic || 'Tất cả góp ý'}</h2>
-            <p aria-live="polite">
-              {!isLoading && !error && feedbackCount > 0 &&
-                `Đang hiện ${Math.min(visibleCount, feedbackCount)}/${feedbackCount}, ${getFeedbackSortHint(sort)}`}
-            </p>
+            <div>
+              <h2 id="management-feedback-title">{selectedTopic || 'Tất cả góp ý'}</h2>
+              <p aria-live="polite">
+                {!isLoading && !error && feedbackCount > 0 &&
+                  `Đang hiện ${Math.min(visibleCount, feedbackCount)}/${feedbackCount}, ${getFeedbackSortHint(sort)}`}
+              </p>
+            </div>
+            <FeedbackSort value={sort} onChange={changeSort} />
           </div>
-          <FeedbackSort value={sort} onChange={changeSort} />
           {toast && (
             <div
               className={`topic-toast ${toast.type === 'error' ? 'is-error' : 'is-success'}`}

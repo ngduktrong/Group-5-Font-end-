@@ -1,7 +1,7 @@
 const PRIORITY_LABELS = {
-  high: 'high',
-  medium: 'medium',
-  low: 'low',
+  high: 'Cao',
+  medium: 'Trung bình',
+  low: 'Thấp',
 }
 
 // ## Hiển thị mức ưu tiên từ API; dùng nhãn trung tính khi dữ liệu thiếu hoặc không hợp lệ.

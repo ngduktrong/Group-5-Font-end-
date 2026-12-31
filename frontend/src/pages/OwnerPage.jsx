@@ -197,11 +197,13 @@ export default function OwnerPage() {
               <h2 id="owner-feedback-title">{selectedTopic || 'Tất cả góp ý'}</h2>
               <p aria-live="polite">{!isLoadingFeedbacks && !feedbacksError && visibleCount > 0 && `${visibleCount} góp ý, ${getFeedbackSortHint(sort)}.`}</p>
             </div>
-            <button className="clear-filter-button" type="button" onClick={() => selectTopic('')} disabled={!selectedTopic}>
-              Xem tất cả
-            </button>
+            <div className="panel-actions">
+              <button className="clear-filter-button" type="button" onClick={() => selectTopic('')} disabled={!selectedTopic}>
+                Xem tất cả
+              </button>
+              <FeedbackSort value={sort} onChange={changeSort} />
+            </div>
           </div>
-          <FeedbackSort value={sort} onChange={changeSort} />
           <FeedbackList
             items={visibleFeedbacks}
             isLoading={isLoadingFeedbacks}

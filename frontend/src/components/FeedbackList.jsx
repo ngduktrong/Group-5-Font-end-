@@ -21,8 +21,9 @@ export default function FeedbackList({
     <ul className="feedback-list-items">
       {items.map((feedback) => (
         <li className="feedback-card" key={feedback.id}>
-          <div className="feedback-card-priority">
+          <div className="feedback-card-top">
             <PriorityBadge priority={feedback.priority} />
+            <time dateTime={feedback.created_at}>{formatDateTime(feedback.created_at)}</time>
           </div>
           <p className="feedback-content">{feedback.content}</p>
           <div className="feedback-meta">
@@ -36,7 +37,6 @@ export default function FeedbackList({
             ) : (
               <TopicTag topic={feedback.topic} />
             )}
-            <time dateTime={feedback.created_at}>{formatDateTime(feedback.created_at)}</time>
           </div>
         </li>
       ))}
